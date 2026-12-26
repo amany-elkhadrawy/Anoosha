@@ -1,0 +1,87 @@
+<form action="" id="productForm" (submit)="onSubmit($event)">
+ 
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input
+      type="text"
+      class="form-control"
+      id="name"
+      placeholder="Enter product name..."
+      [formField]="productForm.name"
+      [class.is-invalid]="showError(productForm.name())"
+    />
+    @if(showError(productForm.name())) {
+      <small class="text-danger">{{productForm.name()?.errors()[0]?.message}}</small> 
+    }
+  </div>
+ 
+  <div class="mb-3">
+    <label for="price" class="form-label">price</label>
+    <input
+      type="number"
+      class="form-control"
+      id="price"
+      placeholder="Enter product price..."
+      [formField]="productForm.price"
+      [class.is-invalid]="showError(productForm.price())"
+    />
+    @if(showError(productForm.price())) {
+      <small class="text-danger">{{productForm.price()?.errors()[0]?.message}}</small>
+    }
+  </div>
+  <div class="mb-3">
+    <select
+      class="form-select"
+      id="category"
+      placeholder="Enter product category..."
+      [formField]="productForm.category"
+      [class.is-invalid]="showError(productForm.category())"
+    >
+            <option value="clothes">clothes</option>
+            <option value="sports">sports</option>
+            <option value="accessories">accessories</option>
+            <option value="home">home</option>
+            <option value="beauty">beauty</option>
+          </select>
+
+    @if(showError(productForm.category())) {
+      <small class="text-danger">{{productForm.category()?.errors()[0]?.message}}</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="image" class="form-label">image</label>
+    <input
+      type="file"
+      class="form-control"
+      id="image"
+      placeholder="Enter product image..."
+      (change)="onImageChange($event)"
+      [class.is-invalid]="imageError()"
+    />
+    @if(imageError()) {
+      <small class="text-danger">{{imageError()}}</small>
+    }
+    @if(imagePreview()) {
+      <img src="" alt=""> 
+    }
+  </div>
+
+  <div class="mb-3">
+  <app-product-images [product]="product()" (imagesChange)="productImages.set($event)"></app-product-images>
+    <label for="description" class="form-label">description</label> 
+    <input
+      type="text"
+      class="form-control"
+      id="description"
+      placeholder="Enter product description..."
+      [formField]="productForm.description"
+      [class.is-invalid]="showError(productForm.description())"
+    />
+    @if(showError(productForm.description())) {
+      <small class="text-danger">{{productForm.description()?.errors()[0]?.message}}</small> 
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary" form="productForm">Save</button> 
+</form>

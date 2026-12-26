@@ -1,0 +1,205 @@
+<div class="aura-page">
+  <div class="container">
+    <div class="aura-crumbs">
+      <a routerLink="/cart">Bag</a>
+      <span>/</span>
+      <span class="is-current">Checkout</span>
+    </div>
+
+    <div class="aura-pagehead">
+      <div>
+        <span class="aura-eyebrow">Almost there</span>
+        <h1>Checkout</h1>
+      </div>
+
+      <ol class="aura-steps">
+        <li class="aura-steps__item is-done">
+          <span class="aura-steps__dot"><i class="bi bi-check2"></i></span>
+          Bag
+        </li>
+        <li class="aura-steps__item is-current">
+          <span class="aura-steps__dot">2</span>
+          Details
+        </li>
+        <li class="aura-steps__item">
+          <span class="aura-steps__dot">3</span>
+          Payment
+        </li>
+      </ol>
+    </div>
+
+    @if (!cartService.items().length) {
+      <div class="aura-empty">
+        <span class="aura-empty__icon"><i class="bi bi-bag"></i></span>
+        <h2>Your bag is empty</h2>
+        <p>There is nothing to check out yet. Pick a piece from the current drop first.</p>
+        <div class="aura-empty__actions">
+          <a class="aura-btn aura-btn--primary" routerLink="/products">Browse the shop</a>
+        </div>
+      </div>
+    } @else {
+      <div class="aura-checkout">
+        <div class="aura-checkout__main">
+          <form id="checkoutForm" (submit)="onSubmit($event)">
+            <section class="aura-card aura-card__pad">
+              <h2 class="aura-checkout__title">Contact &amp; delivery details</h2>
+
+              <div class="aura-fields">
+                <div class="aura-fields__full">
+                  <label for="name" class="form-label">Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="name"
+                    placeholder="Enter your name"
+                    [formField]="checkoutForm.name"
+                    [class.is-invalid]="showError(checkoutForm.name())"
+                  />
+                  @if (showError(checkoutForm.name())) {
+                    <small class="aura-field-error">{{checkoutForm.name().errors()[0].message}}</small>
+                  }
+                </div>
+
+                <div class="aura-fields__full">
+                  <label for="street" class="form-label">Street</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="street"
+                    placeholder="Enter your street"
+                    [formField]="checkoutForm.street"
+                    [class.is-invalid]="showError(checkoutForm.street())"
+                  />
+                  @if (showError(checkoutForm.street())) {
+                    <small class="aura-field-error">{{checkoutForm.street().errors()[0].message}}</small>
+                  }
+                </div>
+
+                <div>
+                  <label for="city" class="form-label">City</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="city"
+                    placeholder="Enter your city"
+                    [formField]="checkoutForm.city"
+                    [class.is-invalid]="showError(checkoutForm.city())"
+                  />
+                  @if (showError(checkoutForm.city())) {
+                    <small class="aura-field-error">{{checkoutForm.city().errors()[0].message}}</small>
+                  }
+                </div>
+
+                <div>
+                  <label for="postalCode" class="form-label">Postal code (optional)</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="postalCode"
+                    placeholder="Enter your postal code"
+                    [formField]="checkoutForm.postalCode"
+                  />
+                </div>
+
+                <div class="aura-fields__full">
+                  <label for="phone" class="form-label">Phone</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="phone"
+                    placeholder="Enter your phone"
+                    [formField]="checkoutForm.phone"
+                    [class.is-invalid]="showError(checkoutForm.phone())"
+                  />
+                  @if (showError(checkoutForm.phone())) {
+                    <small class="aura-field-error">{{checkoutForm.phone().errors()[0].message}}</small>
+                  }
+                </div>
+              </div>
+            </section>
+          </form>
+
+          <section class="aura-card aura-card__pad">
+            <h2 class="aura-checkout__title">Delivery</h2>
+            <div class="aura-optioncard is-selected">
+              <span class="aura-optioncard__dot" aria-hidden="true"></span>
+              <div class="aura-optioncard__body">
+                <strong>Standard delivery</strong>
+                <small>Arrives in 1 to 2 days</small>
+              </div>
+              <span class="aura-optioncard__price">Free</span>
+            </div>
+          </section>
+
+          <section class="aura-card aura-card__pad">
+            <h2 class="aura-checkout__title">Payment</h2>
+            <div class="aura-optioncard is-selected">
+              <span class="aura-optioncard__dot" aria-hidden="true"></span>
+              <div class="aura-optioncard__body">
+                <strong>Pay on delivery</strong>
+                <small>Cash to the courier, nothing is charged online</small>
+              </div>
+              <span class="aura-optioncard__price">Default</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="aura-checkout__aside">
+          <div class="aura-card aura-card__pad aura-summary">
+            <h2 class="aura-summary__title">Your order</h2>
+
+            <div class="aura-orderlist">
+              @for (item of cartService.items(); track item.product) {
+                <div class="aura-orderlist__item">
+                  <div class="aura-orderlist__media">
+                    @if (item.image) {
+                      <img [src]="item.image" alt="product image">
+                    }
+                  </div>
+                  <div class="aura-orderlist__body">
+                    <strong>{{item.name}}</strong>
+                    <small>Qty {{item.quantity}}</small>
+                  </div>
+                  <span class="aura-orderlist__price">{{item.price * item.quantity | currency : undefined : undefined : '1.0-2'}}</span>
+                </div>
+              }
+            </div>
+
+            <div class="aura-divider"></div>
+
+            <div class="aura-summary__row">
+              <span>Subtotal</span>
+              <span>{{cartService.total() | currency : undefined : undefined : '1.0-2'}}</span>
+            </div>
+            <div class="aura-summary__row">
+              <span>Delivery</span>
+              <span class="aura-summary__free">Free</span>
+            </div>
+
+            <div class="aura-divider"></div>
+
+            <div class="aura-summary__row aura-summary__row--total">
+              <span>Total</span>
+              <span>{{cartService.total() | currency : undefined : undefined : '1.0-2'}}</span>
+            </div>
+
+            <button type="submit" class="aura-btn aura-btn--primary aura-btn--lg w-100" form="checkoutForm">
+              Place order
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <p class="aura-summary__note">
+              <i class="bi bi-shield-lock"></i>
+              Encrypted checkout &middot; your details never leave this order
+            </p>
+          </div>
+
+          <a class="aura-link-arrow aura-checkout__back" routerLink="/cart">
+            <i class="bi bi-arrow-left"></i>
+            Back to your bag
+          </a>
+        </aside>
+      </div>
+    }
+  </div>
+</div>

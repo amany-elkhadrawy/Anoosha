@@ -1,0 +1,295 @@
+
+:host { display: block; }
+
+.aura-about {
+  max-width: var(--aura-container);
+  margin-inline: auto;
+  padding: 36px var(--aura-gutter) 8px;
+}
+
+/* ---------------------------------------------------------------- page head */
+.aura-about__head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 40px;
+}
+
+.aura-about__head .aura-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aura-about__head .aura-eyebrow::before,
+.aura-about__head .aura-eyebrow::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--aura-line-strong);
+}
+
+.aura-about__title {
+  font-family: var(--aura-font-display);
+  font-size: 3.25rem;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--aura-ink);
+  margin: 16px 0 0;
+}
+
+.aura-about__title em {
+  display: block;
+  font-style: italic;
+  color: var(--aura-primary);
+}
+
+:host-context([data-theme="dark"]) .aura-about__title em { color: #f8b9c8; }
+
+.aura-about__lede {
+  margin: 18px auto 0;
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--aura-ink-soft);
+}
+
+/* ----------------------------------------------------------------- collage */
+.aura-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 16px;
+  align-items: stretch;
+  /* a pair of editorial images inside the page, not two full-bleed panels */
+  max-width: 940px;
+  margin-inline: auto;
+}
+
+.aura-collage__main,
+.aura-collage__side {
+  position: relative;
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--aura-surface-sunk);
+  box-shadow: var(--aura-shadow-md);
+}
+
+.aura-collage__main { min-height: 400px; }
+
+/* a hairline inside the edge, so a photo with a white background still reads as a card
+   with a corner instead of melting into the page */
+.aura-collage__main,
+.aura-collage__side {
+  outline: 1px solid color-mix(in srgb, var(--aura-ink) 12%, transparent);
+  outline-offset: -1px;
+}
+.aura-collage__side { min-height: 400px; }
+
+.aura-collage__main img,
+.aura-collage__side img {
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 520ms var(--aura-ease);
+}
+
+.aura-collage__main:hover img,
+.aura-collage__side:hover img { transform: scale(1.03); }
+
+.aura-collage__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 92px 22px 20px;
+  background: linear-gradient(180deg, rgba(23, 10, 17, 0) 0%, rgba(23, 10, 17, 0.78) 72%);
+  color: #fdf3f7;
+}
+
+.aura-collage__caption h2 {
+  font-family: var(--aura-font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  /* the caption always sits on a dark scrim, in both themes, so its ink is fixed too */
+  color: #fdf3f7;
+}
+
+.aura-collage__caption p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: rgba(253, 243, 247, 0.86);
+}
+
+/* both photos end on the same line and the three cards sit below them, so nothing overlaps
+   and no sliver of photo shows between the cards */
+.aura-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+.aura-fact {
+  padding: 14px 15px 16px;
+  border-radius: 14px;
+  background: var(--aura-surface);
+  border: 1px solid var(--aura-line);
+  box-shadow: var(--aura-shadow-xs);
+  transition: transform var(--aura-dur) var(--aura-ease), box-shadow var(--aura-dur) var(--aura-ease);
+}
+
+.aura-fact__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--aura-rose-soft);
+  color: var(--aura-primary);
+  font-size: 0.8125rem;
+  margin-bottom: 10px;
+}
+
+:host-context([data-theme="dark"]) .aura-fact__icon {
+  background: rgba(229, 115, 140, 0.16);
+  color: #f3b7c6;
+}
+
+.aura-fact h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--aura-ink);
+  margin: 0 0 6px;
+}
+
+.aura-fact p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--aura-ink-soft);
+}
+
+/* -------------------------------------------------------------- under hood */
+.aura-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 52px;
+  margin-top: 64px;
+}
+
+.aura-visit__title {
+  font-family: var(--aura-font-display);
+  font-size: 2.25rem;
+  line-height: 1.12;
+  color: var(--aura-ink);
+  margin: 6px 0 0;
+}
+
+.aura-visit__list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.aura-visit__list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.9375rem;
+  color: var(--aura-ink-soft);
+}
+
+.aura-visit__list i { color: var(--aura-rose); }
+
+.aura-visit__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+/* the build sheet beside the copy: five rows, no photograph, so the section keeps its balance */
+.aura-spec {
+  border-radius: 22px;
+  padding: 8px 26px;
+  background: var(--aura-surface);
+  box-shadow: var(--aura-shadow-md);
+  outline: 1px solid color-mix(in srgb, var(--aura-ink) 10%, transparent);
+  outline-offset: -1px;
+}
+
+.aura-spec__row {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 15px 0;
+}
+
+.aura-spec__row + .aura-spec__row {
+  border-top: 1px solid color-mix(in srgb, var(--aura-ink) 9%, transparent);
+}
+
+.aura-spec__key {
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aura-ink-muted);
+}
+
+.aura-spec__value {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--aura-ink);
+}
+
+/* ------------------------------------------------------------------ motion */
+@media (prefers-reduced-motion: no-preference) {
+  .aura-about__head > * { animation: aura-about-rise 620ms var(--aura-ease) both; }
+  .aura-about__head > *:nth-child(1) { animation-delay: 60ms; }
+  .aura-about__head > *:nth-child(2) { animation-delay: 140ms; }
+  .aura-about__head > *:nth-child(3) { animation-delay: 230ms; }
+
+  .aura-fact:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--aura-shadow-lg);
+  }
+}
+
+@keyframes aura-about-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-about__head > * { animation: none !important; opacity: 1; transform: none; }
+}
+
+/* -------------------------------------------------------------- responsive */
+@media (max-width: 991.98px) {
+  .aura-about__title { font-size: 2.5rem; }
+  .aura-collage { grid-template-columns: minmax(0, 1fr); }
+  .aura-collage__main { grid-row: auto; min-height: 300px; }
+  .aura-collage__side { min-height: 240px; }
+  .aura-facts { grid-template-columns: minmax(0, 1fr); margin-top: 4px; }
+  .aura-visit { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }
+}
+
+@media (max-width: 575.98px) {
+  .aura-about { padding-inline: 16px; }
+  .aura-about__title { font-size: 2rem; }
+  .aura-collage__main { min-height: 340px; }
+  .aura-collage__caption { bottom: 0; padding: 90px 18px 18px; }
+  .aura-visit__title { font-size: 1.75rem; }
+  .aura-spec { padding: 4px 18px; }
+  .aura-spec__row { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+}

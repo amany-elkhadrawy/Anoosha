@@ -1,0 +1,39 @@
+<div class="mb-3">
+  <label for="images" class="form-label">images</label>
+  <input
+    type="file"
+    class="form-control"
+    id="images"
+    multiple
+    accept="image/*"
+    (change)="onImagesChange($event)"
+    [class.is-invalid]="imagesError()"
+  />
+  @if (imagesError()) {
+    <small class="text-danger">{{imagesError()}}</small>
+  }
+
+  @if (oldImages().length) {
+    <p class="form-label mt-3 mb-2">current images</p>
+    <div class="d-flex gap-2 flex-wrap">
+      @for (image of oldImages(); track image.url) {
+        <div class="position-relative">
+          <img [src]="image.url" alt="product image" class="rounded border object-fit-cover" style="width: 80px; height: 80px;">
+          <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0" (click)="removeOldImage($index)">x</button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (previews().length) {
+    <p class="form-label mt-3 mb-2">new images</p>
+    <div class="d-flex gap-2 flex-wrap">
+      @for (preview of previews(); track preview) {
+        <div class="position-relative">
+          <img [src]="preview" alt="new image" class="rounded border object-fit-cover" style="width: 80px; height: 80px;">
+          <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0" (click)="removePreview($index)">x</button>
+        </div>
+      }
+    </div>
+  }
+</div>

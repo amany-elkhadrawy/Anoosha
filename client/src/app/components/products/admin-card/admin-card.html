@@ -1,0 +1,14 @@
+<article class="pc">
+  <div class="pc__media">
+    <img [src]="product()?.image?.url" [alt]="product()?.name" loading="lazy" />
+  </div>
+  <div class="pc__body">
+    <h3 class="pc__title">{{ product()?.name }}</h3>
+    <p class="pc__text">{{ product()?.description }}</p>
+    <p class="pc__meta">{{ product()?.category }} · ${{ product()?.price }}</p>
+    <div class="pc__actions">
+      <button type="button" class="pc__btn" (click)="openEdit(product()!._id)">Edit</button>
+      <button type="button" class="pc__btn pc__btn--danger" (click)="openDelete(product()!._id)">Delete</button>
+    </div>
+  </div>
+</article>

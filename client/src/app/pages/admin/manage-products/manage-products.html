@@ -1,0 +1,23 @@
+<div class="container py-5">
+  <h1 class="text-center text-primary mb-4">Manage Product Page</h1>
+  <div class="d-flex justify-content-end mb-4 w-75 mx-auto">
+    <button (click)="openAdd()" class="btn btn-primary">Add Product</button> 
+  </div>
+  @if (productsService.products.error(); as error) {
+    <h2 class="text-danger text-center">Can't load data please try again</h2>
+  } @else if (productsService.products.isLoading()) {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4"> 
+      @for (p of [1, 2, 3, 4]; track $index) {
+        <app-placeholder></app-placeholder> 
+      }
+    </div>
+  } @else if (productsService.products.value(); as res) {
+    <div class="row row-cols-1 row-col-md-2 row-cols-lg-3 row-cols-xl-4 g-4"> 
+      @for (p of res.data; track p._id) { <!-- [from video 3] -->
+        <div class="col"> 
+          <app-admin-card [product]="p"></app-admin-card>
+        </div> 
+      } 
+    </div> 
+  }
+</div>

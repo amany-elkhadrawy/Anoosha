@@ -1,0 +1,118 @@
+<div class="aura-page">
+  <div class="container">
+    <div class="aura-pagehead">
+      <div>
+        <span class="aura-eyebrow">Your bag</span>
+        <h1>Your bag</h1>
+        <p>{{cartService.count()}} {{cartService.count() === 1 ? 'piece' : 'pieces'}} &middot; prices include VAT</p>
+      </div>
+      <a class="aura-link-arrow" routerLink="/products">
+        Continue shopping
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    @if (!cartService.items().length) {
+      <div class="aura-empty">
+        <span class="aura-empty__icon"><i class="bi bi-bag"></i></span>
+        <h2>Your bag is empty</h2>
+        <p>Nothing here yet. The current drop is small and it does not restock often.</p>
+        <div class="aura-empty__actions">
+          <a class="aura-btn aura-btn--primary" routerLink="/products">Browse the shop</a>
+          <a class="aura-btn aura-btn--ghost" routerLink="/wishlist">View saved items</a>
+        </div>
+      </div>
+    } @else {
+      <div class="aura-cart">
+        <section class="aura-cart__lines" aria-label="Items in your bag">
+          @for (item of cartService.items(); track item.product) {
+            <article class="aura-lineitem">
+              <div class="aura-lineitem__media">
+                @if (item.image) {
+                  <img [src]="item.image" alt="product image">
+                }
+              </div>
+
+              <div class="aura-lineitem__body">
+                <h2 class="aura-lineitem__name">{{item.name}}</h2>
+                <p class="aura-lineitem__meta">{{item.price | currency : undefined : undefined : '1.0-2'}} each</p>
+                <button class="aura-lineitem__remove" type="button" (click)="cartService.remove(item.product)">
+                  Remove
+                </button>
+              </div>
+
+              <div class="aura-qty aura-lineitem__qty">
+                <button type="button" aria-label="Decrease quantity" [disabled]="item.quantity === 1"
+                  (click)="cartService.updateQuantity(item.product, item.quantity - 1)">
+                  <i class="bi bi-dash"></i>
+                </button>
+                <span>{{item.quantity}}</span>
+                <button type="button" aria-label="Increase quantity"
+                  (click)="cartService.updateQuantity(item.product, item.quantity + 1)">
+                  <i class="bi bi-plus"></i>
+                </button>
+              </div>
+
+              <div class="aura-lineitem__price">{{item.price * item.quantity | currency : undefined : undefined : '1.0-2'}}</div>
+            </article>
+          }
+
+          <a class="aura-link-arrow aura-cart__back" routerLink="/products">
+            <i class="bi bi-arrow-left"></i>
+            Continue shopping
+          </a>
+        </section>
+
+        <aside class="aura-cart__aside">
+          <div class="aura-card aura-card__pad aura-summary">
+            <h2 class="aura-summary__title">Order summary</h2>
+
+            <div class="aura-summary__row">
+              <span>Subtotal</span>
+              <span>{{cartService.total() | currency : undefined : undefined : '1.0-2'}}</span>
+            </div>
+            <div class="aura-summary__row">
+              <span>Delivery</span>
+              <span class="aura-summary__free">Free</span>
+            </div>
+
+            <div class="aura-divider"></div>
+
+            <div class="aura-summary__row aura-summary__row--total">
+              <span>Total</span>
+              <span>{{cartService.total() | currency : undefined : undefined : '1.0-2'}}</span>
+            </div>
+
+            <a class="aura-btn aura-btn--primary aura-btn--lg w-100" routerLink="/checkout">
+              Checkout
+              <i class="bi bi-arrow-right"></i>
+            </a>
+
+            <p class="aura-summary__note">
+              <i class="bi bi-shield-lock"></i>
+              Secure checkout &middot; 30-day returns
+            </p>
+          </div>
+
+          <div class="aura-card aura-card__pad aura-cart__info">
+            <h2 class="aura-summary__title">Delivery &amp; returns</h2>
+            <div class="aura-cart__inforow">
+              <span class="aura-trust__icon"><i class="bi bi-truck"></i></span>
+              <div>
+                <strong>Free delivery over $60</strong>
+                <small>Ships in 1 to 2 days</small>
+              </div>
+            </div>
+            <div class="aura-cart__inforow">
+              <span class="aura-trust__icon"><i class="bi bi-arrow-repeat"></i></span>
+              <div>
+                <strong>30-day free returns</strong>
+                <small>Prepaid label in every box</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</div>

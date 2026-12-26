@@ -1,0 +1,33 @@
+<div class="container py-5">
+  <header class="aura-pagehead">
+    <div>
+      <span class="aura-eyebrow">Admin</span>
+      <h1>Dashboard</h1>
+      <p>The shop at a glance: what is in stock, who is buying, and what came in this week.</p>
+    </div>
+  </header>
+
+  @if (statsService.stats.error()) {
+    <div class="aura-card aura-card__pad">
+      <p class="mb-0">Can't load data, please try again.</p>
+    </div>
+  } @else if (statsService.stats.isLoading()) {
+    <div class="dash-grid">
+      @for (p of [1, 2, 3, 4]; track $index) {
+        <app-placeholder></app-placeholder>
+      }
+    </div>
+  } @else if (stats(); as stats) {
+    <div class="dash-grid">
+      <app-stat-card label="Products" [value]="stats.products" icon="bi bi-box-seam"></app-stat-card>
+      <app-stat-card label="Users" [value]="stats.users" icon="bi bi-people"></app-stat-card>
+      <app-stat-card label="Orders" [value]="stats.orders" icon="bi bi-bag-check"></app-stat-card>
+      <app-stat-card label="Revenue" [value]="stats.revenue | currency" icon="bi bi-cash-stack"></app-stat-card>
+    </div>
+
+    <div class="dash-charts">
+      <app-bar-chart title="Orders by status" [data]="statusData()"></app-bar-chart>
+      <app-line-chart title="Revenue last 7 days" [data]="daysData()"></app-line-chart>
+    </div>
+  }
+</div>

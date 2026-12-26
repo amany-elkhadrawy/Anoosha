@@ -1,0 +1,35 @@
+.sc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 18px 20px;
+  background: var(--aura-surface);
+  border: 1px solid var(--aura-line);
+  border-radius: var(--aura-radius);
+  box-shadow: var(--aura-shadow-xs);
+}
+.sc__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--aura-rose-soft);
+  color: var(--aura-rose);
+  font-size: 1.05rem;
+  flex: 0 0 auto;
+}
+.sc__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sc__label {
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--aura-ink-faint);
+}
+.sc__value {
+  font-family: var(--aura-font-display);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: var(--aura-ink);
+}

@@ -1,0 +1,109 @@
+<div class="aura-page">
+  <div class="container">
+    <div class="aura-pagehead">
+      <div>
+        <span class="aura-eyebrow">Your account</span>
+        <h1>My orders</h1>
+        <p>Every order you have placed with Anoosha.</p>
+      </div>
+      <a class="aura-link-arrow" routerLink="/products">
+        Shop again
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    @if (orderService.myOrders.error()) {
+      <div class="aura-empty">
+        <span class="aura-empty__icon"><i class="bi bi-cloud-slash"></i></span>
+        <h2>We could not load your orders</h2>
+        <p>Please try again in a moment.</p>
+        <div class="aura-empty__actions">
+          <button class="aura-btn aura-btn--primary" type="button" (click)="orderService.myOrders.reload()">Try again</button>
+        </div>
+      </div>
+    } @else if (orderService.myOrders.isLoading()) {
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        @for (p of [1, 2]; track $index) {
+          <div class="col">
+            <app-placeholder></app-placeholder>
+          </div>
+        }
+      </div>
+    } @else if (orderService.myOrders.value(); as res) {
+      @if (!res.data.length) {
+        <div class="aura-empty">
+          <span class="aura-empty__icon"><i class="bi bi-receipt"></i></span>
+          <h2>No orders yet</h2>
+          <p>When you place your first order it will show up here with its status.</p>
+          <div class="aura-empty__actions">
+            <a class="aura-btn aura-btn--primary" routerLink="/products">Browse the shop</a>
+          </div>
+        </div>
+      } @else {
+        <div class="aura-tabs" role="tablist">
+          @for (tab of tabs(); track tab.status) {
+            <button
+              class="aura-tab"
+              type="button"
+              role="tab"
+              [class.is-active]="activeStatus() === tab.status"
+              [attr.aria-selected]="activeStatus() === tab.status"
+              (click)="activeStatus.set(tab.status)">
+              {{tab.label}}
+              <span class="aura-tab__count">{{tab.count}}</span>
+            </button>
+          }
+        </div>
+
+        <div class="aura-orders">
+          @for (order of visibleOrders(); track order._id) {
+            <article class="aura-ordercard">
+              <div class="aura-ordercard__head">
+                <div>
+                  <h2 class="aura-ordercard__number">#{{order._id.slice(-6)}}</h2>
+                  <p class="aura-ordercard__meta">
+                    Placed {{order.createdAt | date : 'mediumDate'}}
+                    <span aria-hidden="true">&middot;</span>
+                    {{order.items.length}} {{order.items.length === 1 ? 'item' : 'items'}}
+                  </p>
+                </div>
+                <div class="aura-ordercard__state">
+                  <app-status-badge [status]="order.status"></app-status-badge>
+                  <span class="aura-ordercard__total">{{order.total | currency : undefined : undefined : '1.0-2'}}</span>
+                </div>
+              </div>
+
+              <div class="aura-ordercard__foot">
+                <div class="aura-ordercard__thumbs">
+                  @for (item of order.items; track item.product) {
+                    <span class="aura-ordercard__thumb">
+                      @if (item.image) {
+                        <img [src]="item.image" [alt]="item.name">
+                      }
+                    </span>
+                  }
+                </div>
+
+                <a class="aura-btn aura-btn--ghost aura-btn--sm" [routerLink]="['/my-orders', order._id]">
+                  View details
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          }
+
+          @if (!visibleOrders().length) {
+            <div class="aura-empty">
+              <span class="aura-empty__icon"><i class="bi bi-funnel"></i></span>
+              <h2>Nothing in this status</h2>
+              <p>No order is marked that way right now.</p>
+              <div class="aura-empty__actions">
+                <button class="aura-btn aura-btn--primary" type="button" (click)="activeStatus.set('all')">Show all orders</button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>

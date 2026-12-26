@@ -1,0 +1,10 @@
+<div class="modal-header">
+  <h4 class="modal-title">Hi there!</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button> 
+<div class="modal-body">
+  <app-product-form [product]="productService.product.value()?.data" (submittedProduct)="editProduct($event)"></app-product-form> 
+</div>
+<div class="modal-footer">
+  <button type="submit" class="btn btn-primary" (click)="activeModal.close()" form="productForm">Update</button> 
+  <button type="button" class="btn btn-outline-secondary" (click)="activeModal.close()">Close</button> 
+</div>

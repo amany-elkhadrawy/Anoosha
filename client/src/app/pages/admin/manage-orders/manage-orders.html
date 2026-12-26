@@ -1,0 +1,56 @@
+<div class="container py-5">
+  <h1 class="text-center text-primary mb-4">Manage Orders Page</h1>
+  @if (orderService.orders.error()) {
+    <h2 class="text-danger text-center">Can't load data please try again</h2>
+  } @else if (orderService.orders.isLoading()) {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (p of [1, 2, 3]; track $index) {
+        <app-placeholder></app-placeholder>
+      }
+    </div>
+  } @else if (orderService.orders.value(); as res) {
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of res.data; track order._id) {
+            <tr>
+              <td>#{{order._id.slice(-6)}}</td>
+              <td>
+                <div>{{order.user?.name}}</div>
+                <small class="text-body-secondary">{{order.user?.email}}</small>
+              </td>
+              <td>{{order.createdAt | date : 'mediumDate'}}</td>
+              <td>{{order.items.length}}</td>
+              <td>{{order.total | currency}}</td>
+              <td>
+                <select class="form-select form-select-sm" [value]="order.status" (change)="changeStatus(order._id, $event)">
+                  @for (status of statuses; track status) {
+                    <option [value]="status" [selected]="status === order.status">{{status}}</option>
+                  }
+                </select>
+              </td>
+              <td class="text-end">
+                <button class="btn btn-outline-secondary btn-sm" (click)="openDetails(order._id)">Details</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="text-center text-body-secondary">No orders yet</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

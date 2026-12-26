@@ -1,0 +1,16 @@
+
+:host {
+  display: block;
+}
+
+.aura-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-color: var(--aura-bg);
+  transition: background-color var(--aura-dur) var(--aura-ease);
+}
+
+.aura-shell__main {
+  flex: 1 0 auto;
+}

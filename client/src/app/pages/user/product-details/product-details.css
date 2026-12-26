@@ -1,0 +1,220 @@
+
+.aura-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+
+.aura-detail__media {
+  position: sticky;
+  top: calc(var(--aura-nav-h) + 18px);
+  align-self: start;
+}
+
+
+
+.aura-detail__pin {
+  max-width: min(100%, calc(100vh - var(--aura-nav-h) - 150px));
+}
+
+.aura-detail__info { padding-top: 4px; }
+
+.aura-detail__name {
+  font-size: 2.5rem;
+  margin: 8px 0 18px;
+}
+
+.aura-detail__pricerow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.aura-detail__amount {
+  font-family: var(--aura-font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--aura-ink);
+}
+
+.aura-detail__desc {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--aura-ink-soft);
+  margin-bottom: 28px;
+  max-width: 52ch;
+}
+
+/* ------------------------------------------------------------ buy row */
+.aura-detail__buy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.aura-detail__add {
+  flex: 1 1 auto;
+  min-width: 180px;
+}
+
+.aura-detail__save {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.aura-detail__save .bi-heart-fill { color: var(--aura-rose); }
+
+.aura-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--aura-ink-faint);
+  margin-bottom: 26px;
+}
+
+/* --------------------------------------------------------- accordions */
+.aura-acc {
+  border-top: 1px solid var(--aura-line);
+  margin-bottom: 24px;
+}
+
+.aura-acc__item {
+  border-bottom: 1px solid var(--aura-line);
+}
+
+.aura-acc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 2px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--aura-ink);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--aura-dur-fast) var(--aura-ease);
+}
+
+.aura-acc__head::-webkit-details-marker { display: none; }
+.aura-acc__head:hover { color: var(--aura-rose); }
+
+.aura-acc__sign {
+  font-size: 0.875rem;
+  color: var(--aura-ink-faint);
+  transition: transform var(--aura-dur-fast) var(--aura-ease),
+    color var(--aura-dur-fast) var(--aura-ease);
+}
+
+.aura-acc__item[open] .aura-acc__sign {
+  transform: rotate(45deg);
+  color: var(--aura-rose);
+}
+
+.aura-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--aura-dur) var(--aura-ease),
+    opacity var(--aura-dur) var(--aura-ease);
+}
+
+.aura-acc__item[open] .aura-acc__panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.aura-acc__panel > div { overflow: hidden; }
+
+.aura-acc__panel p {
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--aura-ink-soft);
+  max-width: 56ch;
+}
+
+.aura-detail__back {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--aura-ink-soft);
+}
+
+/* ------------------------------------------------------- trust strip */
+.aura-trust {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 64px;
+}
+
+.aura-trust__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--aura-radius);
+  border: 1px solid var(--aura-line);
+  background-color: var(--aura-surface);
+  box-shadow: var(--aura-shadow-xs);
+}
+
+.aura-trust__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background-color: var(--aura-rose-soft);
+  color: var(--aura-rose);
+  font-size: 0.9375rem;
+}
+
+.aura-trust__item strong {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--aura-ink);
+}
+
+.aura-trust__item small {
+  font-size: 0.75rem;
+  color: var(--aura-ink-faint);
+}
+
+@media (max-width: 1199.98px) {
+  .aura-detail { gap: 36px; }
+  .aura-detail__name { font-size: 2.125rem; }
+}
+
+@media (max-width: 991.98px) {
+  .aura-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  /* stacked columns: nothing pins, so nothing can jump while scrolling on a phone */
+  .aura-detail__media { position: static; }
+  .aura-detail__pin { max-width: 100%; }
+
+  .aura-trust {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .aura-detail__name { font-size: 1.75rem; }
+  .aura-detail__buy { flex-wrap: wrap; }
+  .aura-detail__add { order: 3; width: 100%; flex: 1 0 100%; }
+  .aura-detail__save { margin-left: auto; }
+}

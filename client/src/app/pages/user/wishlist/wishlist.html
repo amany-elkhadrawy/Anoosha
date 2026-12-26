@@ -1,0 +1,46 @@
+<div class="aura-page">
+  <div class="container">
+    <div class="aura-pagehead" appReveal>
+      <div>
+        <span class="aura-eyebrow">Your account</span>
+        <h1>Saved items</h1>
+        <p>Pieces you kept for later. Nothing here is reserved until you check out.</p>
+      </div>
+      <a class="aura-link-arrow" routerLink="/products">
+        Keep shopping
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    @if (!wishlistService.items().length) {
+      <div class="aura-empty">
+        <span class="aura-empty__icon"><i class="bi bi-heart"></i></span>
+        <h2>Nothing saved yet</h2>
+        <p>Tap the heart on any piece and it will wait for you here.</p>
+        <div class="aura-empty__actions">
+          <a class="aura-btn aura-btn--primary" routerLink="/products">Browse the shop</a>
+          <a class="aura-btn aura-btn--ghost" routerLink="/cart">View your bag</a>
+        </div>
+      </div>
+    } @else {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+        @for (p of wishlistService.items(); track p._id) {
+          <div class="col" [appReveal]="($index % 4) * 60">
+            <app-card [product]="p">
+              <div class="aura-product__actions" button>
+                <button class="aura-btn aura-btn--soft aura-btn--sm" type="button" (click)="cartService.add(p)">
+                  <i class="bi bi-bag-plus"></i>
+                  Add to cart
+                </button>
+                <button class="aura-btn aura-btn--ghost aura-btn--sm is-icon" type="button"
+                  aria-label="Remove from saved items" (click)="wishlistService.remove(p._id)">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+            </app-card>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

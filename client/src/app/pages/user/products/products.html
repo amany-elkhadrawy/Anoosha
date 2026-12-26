@@ -1,0 +1,119 @@
+<div class="aura-page">
+  <div class="container">
+    <div class="aura-crumbs">
+      <a routerLink="/home">Home</a>
+      <span>/</span>
+      <span class="is-current">Shop all</span>
+    </div>
+
+    <header class="aura-pagehead" appReveal>
+      <div>
+        <span class="aura-eyebrow">The current drop</span>
+        <h1>Shop all</h1>
+        <p>Everything in the current drop, from audio to home. Search for a piece, or narrow the list by category.</p>
+      </div>
+      <app-sort></app-sort>
+    </header>
+
+    <!-- Harmony: every category, always visible, wired to the same signal the rail select uses -->
+    <nav class="aura-catrow" aria-label="Categories">
+      <button type="button" class="aura-chip" [class.is-active]="!productsService.category()"
+        (click)="setCategory('')">All</button>
+      @for (item of categories; track item.value) {
+        <button type="button" class="aura-chip" [class.is-active]="productsService.category() === item.value"
+          (click)="setCategory(item.value)">{{ item.label }}</button>
+      }
+    </nav>
+
+    @if (productsService.products.error(); as error) {
+      <div class="aura-empty">
+        <span class="aura-empty__icon"><i class="bi bi-cloud-slash"></i></span>
+        <h2>We could not load the shop</h2>
+        <p>Something went wrong while fetching the products. Please try again in a moment.</p>
+        <div class="aura-empty__actions">
+          <button class="aura-btn aura-btn--primary" type="button" (click)="productsService.products.reload()">Try again</button>
+        </div>
+      </div>
+    } @else if (productsService.products.isLoading() && !productsService.products.value()) {
+      <div class="aura-shop">
+        <aside class="aura-shop__rail">
+          <app-filter></app-filter>
+        </aside>
+        <section class="aura-shop__results">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+            @for (p of [1, 2, 3, 4, 5, 6]; track $index) {
+              <div class="col">
+                <app-placeholder></app-placeholder>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+    } @else if (productsService.products.value(); as res) {
+      <div class="aura-shop">
+        <aside class="aura-shop__rail">
+          <app-filter></app-filter>
+        </aside>
+
+        <section class="aura-shop__results">
+          <div class="aura-chiprow">
+            <div class="aura-chiprow__chips">
+              @if (productsService.search()) {
+                <button class="aura-chip aura-chip--active" type="button"
+                  (click)="productsService.search.set(''); productsService.page.set(1)">
+                  “{{productsService.search()}}”
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              }
+              @if (productsService.search() || productsService.category()) {
+                <button class="aura-chip" type="button"
+                  (click)="productsService.search.set(''); productsService.category.set(''); productsService.page.set(1)">
+                  Clear all
+                </button>
+              }
+            </div>
+            <span class="aura-shop__count">{{res.data.length}} of {{res.productsCount}} pieces</span>
+          </div>
+
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+            @for (p of res.data; track p._id) {
+              <div class="col" [appReveal]="($index % 3) * 60">
+                <app-card [product]="p">
+                  <div class="aura-product__actions" button>
+                    <button class="aura-btn aura-btn--soft aura-btn--sm" type="button" (click)="cartService.add(p)">
+                      <i class="bi bi-bag-plus"></i>
+                      Add to cart
+                    </button>
+                    <button class="aura-btn aura-btn--ghost aura-btn--sm" type="button"
+                      (click)="router.navigateByUrl(`/products/${p._id}`)">
+                      View
+                      <i class="bi bi-arrow-right"></i>
+                    </button>
+                  </div>
+                </app-card>
+              </div>
+            }
+          </div>
+
+          @if (!res.data.length) {
+            <div class="aura-empty">
+              <span class="aura-empty__icon"><i class="bi bi-search"></i></span>
+              <h2>Nothing matches that</h2>
+              <p>Try a different word, or clear the filters to see the whole drop.</p>
+              <div class="aura-empty__actions">
+                <button class="aura-btn aura-btn--primary" type="button"
+                  (click)="productsService.search.set(''); productsService.category.set(''); productsService.page.set(1)">
+                  Clear filters
+                </button>
+              </div>
+            </div>
+          }
+
+          <div class="aura-shop__pager" appReveal>
+            <app-pagination [total]="res.productsCount"></app-pagination>
+          </div>
+        </section>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,52 @@
+
+.aura-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.3125rem 0.6875rem;
+  border-radius: var(--aura-radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  transition: background-color var(--aura-dur) var(--aura-ease),
+    color var(--aura-dur) var(--aura-ease);
+}
+
+.aura-status--pending {
+  background-color: var(--aura-surface-sunk);
+  color: var(--aura-ink-soft);
+  border-color: var(--aura-line);
+}
+
+.aura-status--confirmed {
+  background-color: var(--aura-rose-soft);
+  color: var(--aura-rose);
+}
+
+.aura-status--shipped {
+  background-color: rgba(85, 35, 60, 0.1);
+  color: var(--aura-ink);
+}
+
+.aura-status--delivered {
+  background-color: rgba(45, 122, 87, 0.12);
+  color: #2d7a57;
+}
+
+.aura-status--cancelled {
+  background-color: transparent;
+  color: var(--aura-rose);
+  border-color: var(--aura-rose);
+}
+
+:host-context([data-theme="dark"]) .aura-status--shipped {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--aura-ink);
+}
+
+:host-context([data-theme="dark"]) .aura-status--delivered {
+  background-color: rgba(88, 190, 140, 0.16);
+  color: #8fe0b8;
+}

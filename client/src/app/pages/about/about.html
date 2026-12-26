@@ -1,0 +1,101 @@
+<div class="aura-about">
+  <!-- ------------------------------------------------------------- page head -->
+  <header class="aura-about__head">
+    <span class="aura-eyebrow">About the shop</span>
+    <h1 class="aura-about__title">
+      A small wardrobe,
+      <em>chosen one piece at a time.</em>
+    </h1>
+    <p class="aura-about__lede">
+      Everyday clothes and the few things that go with them. Forty-seven pieces, picked for the fabric first
+      and the cut second, and nothing in the catalogue that needs special care.
+    </p>
+  </header>
+
+  <!-- -------------------------------------------------------------- collage -->
+  <section class="aura-collage">
+    <figure class="aura-collage__main" [appReveal]="0">
+      <img [src]="photos[0]" alt="Crumpled natural linen, close up">
+      <figcaption class="aura-collage__caption">
+        <h2>The shop, honestly.</h2>
+        <p>
+          It is a student project: an Angular storefront built for a full-stack course, running against a
+          real API. The catalogue is short on purpose, the bag survives a refresh, and an order keeps its
+          status. The look is one pink and plum system with a light side and a dark side.
+        </p>
+      </figcaption>
+    </figure>
+
+    <figure class="aura-collage__side" [appReveal]="120">
+      <img [src]="photos[1]" alt="Soft linen drapery falling in folds">
+    </figure>
+
+    <div class="aura-facts">
+      <article class="aura-fact" [appReveal]="180">
+        <span class="aura-fact__icon"><i class="bi bi-scissors"></i></span>
+        <h3>Chosen for the fabric</h3>
+        <p>Linen, cotton and wool, kept for how they wear rather than how they photograph. If a piece only works in a photo, it does not go in.</p>
+      </article>
+      <article class="aura-fact" [appReveal]="240">
+        <span class="aura-fact__icon"><i class="bi bi-collection"></i></span>
+        <h3>Small on purpose</h3>
+        <p>Forty-seven pieces across four categories. When something sells out it comes back only if the fabric does.</p>
+      </article>
+      <article class="aura-fact" [appReveal]="300">
+        <span class="aura-fact__icon"><i class="bi bi-box-seam"></i></span>
+        <h3>Packed by hand</h3>
+        <p>Orders leave from one place, wrapped in paper, with a card inside that says who packed it.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- behind -->
+  <section class="aura-visit">
+    <div class="aura-visit__copy" [appReveal]="0">
+      <span class="aura-eyebrow">Under the hood</span>
+      <h2 class="aura-visit__title">What the shop is made of.</h2>
+      <p class="aura-muted">
+        Signals hold the state, one service owns the product list, and the pages read it with httpResource.
+        The bag and the saved items live in the browser, the orders come from the API. The look is CSS on top
+        of Bootstrap, with the same motion rules on every page.
+      </p>
+      <ul class="aura-visit__list">
+        <li><i class="bi bi-check2"></i>Angular 22 with standalone components</li>
+        <li><i class="bi bi-check2"></i>Bootstrap 5 for layout, own CSS for the look</li>
+        <li><i class="bi bi-check2"></i>Light and dark from one set of tokens</li>
+      </ul>
+      <div class="aura-visit__actions">
+        <a class="aura-btn aura-btn--primary" routerLink="/products">
+          Browse the shop
+          <i class="bi bi-arrow-right"></i>
+        </a>
+        <a class="aura-btn aura-btn--ghost" routerLink="/my-orders">
+          Your orders
+        </a>
+      </div>
+    </div>
+
+    <div class="aura-spec" [appReveal]="120">
+      <div class="aura-spec__row">
+        <span class="aura-spec__key">Framework</span>
+        <span class="aura-spec__value">Angular 22, standalone components</span>
+      </div>
+      <div class="aura-spec__row">
+        <span class="aura-spec__key">Styling</span>
+        <span class="aura-spec__value">Bootstrap 5 plus one token layer</span>
+      </div>
+      <div class="aura-spec__row">
+        <span class="aura-spec__key">Data</span>
+        <span class="aura-spec__value">A REST API read with httpResource</span>
+      </div>
+      <div class="aura-spec__row">
+        <span class="aura-spec__key">State</span>
+        <span class="aura-spec__value">Signals, bag and saved items in the browser</span>
+      </div>
+      <div class="aura-spec__row">
+        <span class="aura-spec__key">Photography</span>
+        <span class="aura-spec__value">Product photography, bundled with the app</span>
+      </div>
+    </div>
+  </section>
+</div>

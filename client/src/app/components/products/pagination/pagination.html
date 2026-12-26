@@ -1,0 +1,8 @@
+<div class="aura-pager">
+  <ngb-pagination
+    [collectionSize]="total()"
+    [page]="productService.page()"
+    (pageChange)="productService.page.set($event)"
+    [pageSize]="productService.limit()"
+  />
+</div>

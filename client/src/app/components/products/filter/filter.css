@@ -1,0 +1,109 @@
+
+.aura-rail {
+  background-color: var(--aura-surface);
+  border: 1px solid var(--aura-line);
+  border-radius: var(--aura-radius);
+  box-shadow: var(--aura-shadow-sm);
+  padding: 20px;
+  transition: background-color var(--aura-dur) var(--aura-ease),
+    border-color var(--aura-dur) var(--aura-ease),
+    box-shadow var(--aura-dur) var(--aura-ease);
+}
+
+.aura-rail__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--aura-line);
+}
+
+.aura-rail__head h2 {
+  font-family: var(--aura-font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aura-ink);
+  margin: 0;
+}
+
+.aura-rail__clear {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 0.75rem;
+  color: var(--aura-ink-faint);
+  transition: color var(--aura-dur-fast) var(--aura-ease);
+}
+
+.aura-rail__clear:hover { color: var(--aura-rose); }
+
+.aura-rail__group + .aura-rail__group { margin-top: 20px; }
+
+/* search field with the icon inside and the go button on the right */
+.aura-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.aura-search__icon {
+  position: absolute;
+  left: 14px;
+  font-size: 0.8125rem;
+  color: var(--aura-ink-faint);
+  pointer-events: none;
+}
+
+.aura-search__input {
+  padding-left: 38px;
+  padding-right: 44px;
+  background-color: var(--aura-surface-soft);
+}
+
+.aura-search__go {
+  position: absolute;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--aura-primary);
+  color: var(--aura-primary-ink);
+  font-size: 0.75rem;
+  transition: background-color var(--aura-dur-fast) var(--aura-ease),
+    transform var(--aura-dur-fast) var(--aura-ease);
+}
+
+.aura-search__go:hover { background-color: var(--aura-primary-hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aura-search__go:active { transform: scale(0.94); }
+}
+
+/* the category select reads as a rail row, not a form */
+.aura-rail .form-select {
+  background-color: var(--aura-surface-soft);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 991.98px) {
+  .aura-rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    align-items: end;
+  }
+
+  .aura-rail__head {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .aura-rail__group + .aura-rail__group { margin-top: 0; }
+}

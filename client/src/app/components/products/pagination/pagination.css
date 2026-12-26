@@ -1,0 +1,36 @@
+
+:host ::ng-deep .pagination {
+  --bs-pagination-color: var(--aura-ink);
+  --bs-pagination-bg: var(--aura-surface);
+  --bs-pagination-border-color: var(--aura-line);
+  --bs-pagination-hover-color: var(--aura-ink);
+  --bs-pagination-hover-bg: var(--aura-surface-soft);
+  --bs-pagination-hover-border-color: var(--aura-line-strong);
+  --bs-pagination-focus-box-shadow: var(--aura-ring);
+  --bs-pagination-active-bg: var(--aura-primary);
+  --bs-pagination-active-border-color: var(--aura-primary);
+  --bs-pagination-active-color: var(--aura-primary-ink);
+  --bs-pagination-disabled-color: var(--aura-ink-faint);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-border-color: var(--aura-line);
+  gap: 6px;
+  margin: 0;
+}
+
+:host ::ng-deep .page-link {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--aura-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color var(--aura-dur-fast) var(--aura-ease),
+    color var(--aura-dur-fast) var(--aura-ease),
+    border-color var(--aura-dur-fast) var(--aura-ease);
+}
+
+:host ::ng-deep .page-item.active .page-link {
+  box-shadow: var(--aura-shadow-sm);
+}

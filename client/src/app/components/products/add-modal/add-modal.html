@@ -1,0 +1,10 @@
+<div class="modal-header">
+  <h4 class="modal-title">Hi there!</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button> <!-- [UNREAD]: text ran past the editor edge -->
+</div>
+<div class="modal-body">
+  <app-product-form (addProduct)="addProduct($event)"></app-product-form>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-secondary" (click)="activeModal.close()">Close</button> <!-- [UNREAD]: attribute text and label ran past the editor edge -->
+</div>

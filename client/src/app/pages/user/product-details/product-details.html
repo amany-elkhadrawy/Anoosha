@@ -1,0 +1,140 @@
+<div class="aura-page">
+  <div class="container">
+    @if (productService.product.error()) {
+      <div class="aura-empty">
+        <span class="aura-empty__icon"><i class="bi bi-cloud-slash"></i></span>
+        <h2>We could not load this piece</h2>
+        <p>Something went wrong while fetching the product. Please try again in a moment.</p>
+        <div class="aura-empty__actions">
+          <button class="aura-btn aura-btn--primary" type="button" (click)="router.navigateByUrl('/products')">Back to the shop</button>
+        </div>
+      </div>
+    } @else if (productService.product.value(); as product) {
+      <div class="aura-crumbs">
+        <a routerLink="/home">Home</a>
+        <span>/</span>
+        <a routerLink="/products">{{product.data?.category || 'Shop'}}</a>
+        <span>/</span>
+        <span class="is-current">{{product.data?.name}}</span>
+      </div>
+
+      <div class="aura-detail">
+        <!-- Harmony: the image column pins under the navbar while the buy panel scrolls past.
+             The reveal sits on the inner block so the pinned element itself is never transformed. -->
+        <div class="aura-detail__media">
+          <div class="aura-detail__pin" appReveal>
+            <app-product-gallery [product]="product.data"></app-product-gallery>
+          </div>
+        </div>
+
+        <div class="aura-detail__info" [appReveal]="90">
+          <span class="aura-eyebrow">{{product.data?.category}}</span>
+          <h1 class="aura-detail__name">{{product.data?.name}}</h1>
+
+          <div class="aura-detail__pricerow">
+            <span class="aura-detail__amount">{{product.data?.price | currency : undefined : undefined : '1.0-2'}}</span>
+            <span class="aura-chip aura-chip--soft aura-chip--sm">In stock</span>
+          </div>
+
+          <p class="aura-detail__desc">{{product.data?.description}}</p>
+
+          <div class="aura-detail__buy">
+            <div class="aura-qty">
+              <button type="button" aria-label="Decrease quantity" [disabled]="qty() === 1" (click)="qty.set(qty() - 1)">
+                <i class="bi bi-dash"></i>
+              </button>
+              <span>{{qty()}}</span>
+              <button type="button" aria-label="Increase quantity" (click)="qty.set(qty() + 1)">
+                <i class="bi bi-plus"></i>
+              </button>
+            </div>
+
+            <button class="aura-btn aura-btn--primary aura-btn--lg aura-detail__add" type="button"
+              (click)="cartService.add(product.data!, qty())">
+              Add to bag
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <button class="aura-btn aura-btn--ghost aura-detail__save" type="button"
+              (click)="wishlistService.toggle(product.data!)"
+              [attr.aria-label]="wishlistService.has(product.data?._id ?? '') ? 'Remove from saved items' : 'Save for later'">
+              <i class="bi" [class.bi-heart-fill]="wishlistService.has(product.data?._id ?? '')" [class.bi-heart]="!wishlistService.has(product.data?._id ?? '')"></i>
+            </button>
+          </div>
+
+          <p class="aura-detail__meta">
+            <i class="bi bi-truck"></i>
+            Free delivery over $60 &middot; ships in 1 to 2 days
+          </p>
+
+          <div class="aura-acc">
+            <details class="aura-acc__item" open>
+              <summary class="aura-acc__head">
+                What is in the box
+                <i class="bi bi-plus aura-acc__sign" aria-hidden="true"></i>
+              </summary>
+              <div class="aura-acc__panel">
+                <div>
+                  <p>The piece itself, a recycled-paper card with its batch number, and the care notes for its material.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="aura-acc__item">
+              <summary class="aura-acc__head">
+                Delivery and returns
+                <i class="bi bi-plus aura-acc__sign" aria-hidden="true"></i>
+              </summary>
+              <div class="aura-acc__panel">
+                <div>
+                  <p>Free delivery on orders over $60, otherwise $6. Returns are open for 30 days and every box ships with a prepaid return label.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="aura-acc__item">
+              <summary class="aura-acc__head">
+                Care guide
+                <i class="bi bi-plus aura-acc__sign" aria-hidden="true"></i>
+              </summary>
+              <div class="aura-acc__panel">
+                <div>
+                  <p>Wipe the surface with a dry cloth. Keep it out of direct sun, and store it in the dust bag when it is not in use.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <button class="aura-link-arrow aura-detail__back" type="button" (click)="router.navigateByUrl('/products')">
+            <i class="bi bi-arrow-left"></i>
+            Back to products
+          </button>
+        </div>
+      </div>
+
+      <div class="aura-trust" appReveal>
+        <div class="aura-trust__item">
+          <span class="aura-trust__icon"><i class="bi bi-truck"></i></span>
+          <div>
+            <strong>Free delivery over $60</strong>
+            <small>Ships in 1 to 2 days</small>
+          </div>
+        </div>
+        <div class="aura-trust__item">
+          <span class="aura-trust__icon"><i class="bi bi-arrow-repeat"></i></span>
+          <div>
+            <strong>30-day returns</strong>
+            <small>Prepaid label in every box</small>
+          </div>
+        </div>
+        <div class="aura-trust__item">
+          <span class="aura-trust__icon"><i class="bi bi-stars"></i></span>
+          <div>
+            <strong>Small-batch made</strong>
+            <small>Recycled packaging</small>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

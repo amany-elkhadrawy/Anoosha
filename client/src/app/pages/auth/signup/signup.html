@@ -1,0 +1,51 @@
+
+<div class="p-4"> 
+  <h1 class="text-center text-primary my-4">Signup Form</h1> 
+ 
+  <form (submit)="onSubmit($event)">
+    <div class="mb-3"> 
+      <label for="name" class="form-label">Name</label> 
+      <input
+        type="text"
+        class="form-control"
+        id="name"
+        placeholder="Enter your name"
+        [formField]="signupForm.name"
+        [class.is-invalid]="showError(signupForm.name())"
+      />
+      @if (showError(signupForm.name())) {
+        <small class="text-danger">{{signupForm.name().errors()[0].message}}</small>
+      }
+    </div> 
+    <div class="mb-3"> 
+      <label for="email" class="form-label">Email</label> 
+      <input
+        type="text"
+        class="form-control"
+        id="email"
+        placeholder="Enter your email"
+        [formField]="signupForm.email"
+        [class.is-invalid]="showError(signupForm.email())"
+      />
+      @if (showError(signupForm.email())) {
+        <small class="text-danger">{{signupForm.email().errors()[0].message}}</small>
+      }
+    </div> 
+    <div class="mb-3"> 
+      <label for="password" class="form-label">password</label> 
+      <input
+        type="password"
+        class="form-control"
+        id="password"
+        placeholder="Enter your password"
+        [formField]="signupForm.password"
+        [class.is-invalid]="showError(signupForm.password())"
+      /> 
+      @if (showError(signupForm.password())) { 
+        <small class="text-danger">{{signupForm.password().errors()[0].message}}</small> 
+      } 
+    </div> 
+    <button class="btn btn-primary mt-4" [disabled]="signupForm().invalid() || signupForm().submitting()">{{signupForm().submitting() ? `submitting...` : `Signup`}}</button> 
+  </form> 
+  <p class="mt-4 text-center">Are you already have account ? <a class="text-decoration-none" routerLink="/auth/login">login</a></p>
+</div> 

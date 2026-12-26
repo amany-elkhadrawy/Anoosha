@@ -1,0 +1,98 @@
+.aura-shop {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.aura-shop__rail {
+  position: sticky;
+  top: calc(var(--aura-nav-h) + 20px);
+}
+
+.aura-shop__results { min-width: 0; }
+
+.aura-chiprow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.aura-chiprow__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aura-chiprow__chips .aura-chip i { font-size: 0.625rem; }
+
+.aura-shop__count {
+  font-size: 0.8125rem;
+  color: var(--aura-ink-faint);
+  white-space: nowrap;
+}
+
+.aura-shop__pager {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.aura-empty { margin-top: 8px; }
+
+@media (max-width: 1199.98px) {
+  .aura-shop {
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .aura-shop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .aura-shop__rail {
+    position: static;
+  }
+}
+
+/* Harmony: category chips, visible straight away, above the sort and filter controls */
+.aura-catrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 22px;
+  padding-bottom: 2px;
+}
+
+.aura-catrow .aura-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: var(--aura-radius-pill);
+  background: var(--aura-surface);
+  border: 1px solid var(--aura-line);
+  color: var(--aura-ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--aura-dur) var(--aura-ease), background-color var(--aura-dur) var(--aura-ease),
+    border-color var(--aura-dur) var(--aura-ease), transform var(--aura-dur-fast) var(--aura-ease);
+}
+
+.aura-catrow .aura-chip:hover { color: var(--aura-primary); border-color: var(--aura-line-strong); }
+.aura-catrow .aura-chip:active { transform: scale(0.98); }
+
+.aura-catrow .aura-chip.is-active {
+  background: var(--aura-primary);
+  border-color: var(--aura-primary);
+  color: var(--aura-primary-ink);
+}

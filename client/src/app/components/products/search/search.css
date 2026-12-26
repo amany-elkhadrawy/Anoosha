@@ -1,0 +1,21 @@
+
+.aura-searchfield { margin-bottom: 18px; }
+
+.aura-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.aura-search__icon {
+  position: absolute;
+  left: 14px;
+  font-size: 0.8125rem;
+  color: var(--aura-ink-faint);
+  pointer-events: none;
+}
+
+.aura-search__input {
+  padding-left: 38px;
+  background-color: var(--aura-surface-soft);
+}

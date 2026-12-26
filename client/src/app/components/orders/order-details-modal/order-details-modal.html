@@ -1,0 +1,16 @@
+<div class="modal-header">
+  <h4 class="modal-title">Order details</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  @if (orderService.order.error()) {
+    <h6 class="text-danger text-center">Can't load data please try again</h6>
+  } @else if (orderService.order.value(); as res) {
+    @if (res.data; as order) {
+      <app-order-summary [order]="order"></app-order-summary>
+    }
+  }
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-secondary" (click)="activeModal.close()">Close</button>
+</div>

@@ -1,0 +1,52 @@
+
+<nav class="aura-nav">
+  <div class="aura-nav__inner">
+    <a class="aura-brand" routerLink="/home" aria-label="Anoosha home">
+      <span class="aura-brand__mark" aria-hidden="true"></span>
+      <span class="aura-brand__name">Anoosha</span>
+    </a>
+
+    <div class="aura-nav__links">
+      <a class="aura-navlink" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}" routerLink="/home">Home</a>
+      <a class="aura-navlink" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}" routerLink="/products">Shop</a>
+      <a class="aura-navlink" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}" routerLink="/about">About</a>
+      @if (authService.isLogged()) {
+        <a class="aura-navlink" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}" routerLink="/my-orders">My orders</a>
+      }
+    </div>
+
+    <div class="aura-nav__actions">
+      <button
+        class="aura-iconbtn"
+        type="button"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+        [attr.aria-pressed]="themeService.isDark()">
+        <i class="bi" [class.bi-sun]="themeService.isDark()" [class.bi-moon-stars]="!themeService.isDark()"></i>
+      </button>
+
+      <a class="aura-iconbtn" routerLink="/wishlist" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}" aria-label="Wishlist">
+        <i class="bi bi-heart"></i>
+        @if (wishlistService.count()) {
+          <span class="aura-count" [class.aura-badge-pop]="wishlistPulse()">{{wishlistService.count()}}</span>
+        }
+      </a>
+
+      <a class="aura-iconbtn" routerLink="/cart" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}" aria-label="Cart">
+        <i class="bi bi-bag"></i>
+        @if (cartService.count()) {
+          <span class="aura-count" [class.aura-badge-pop]="cartPulse()">{{cartService.count()}}</span>
+        }
+      </a>
+
+      @if (authService.isLogged()) {
+        <a class="aura-avatar" routerLink="/me" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}" aria-label="Your profile">
+          <i class="bi bi-person"></i>
+        </a>
+        <button class="aura-btn aura-btn--danger aura-btn--sm" type="button" (click)="logout()">Log out</button>
+      } @else {
+        <button class="aura-btn aura-btn--primary aura-btn--sm" type="button" (click)="login()">Sign in</button>
+      }
+    </div>
+  </div>
+</nav>

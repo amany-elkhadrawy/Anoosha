@@ -1,0 +1,354 @@
+<div class="aura-profile">
+  <div class="aura-profile__inner">
+    <!-- ------------------------------------------------------------ breadcrumbs -->
+    <div class="aura-crumbs">
+      <a routerLink="/home">Home</a>
+      <span>/</span>
+      <span class="is-current">Profile</span>
+    </div>
+
+    @if (user; as payload) {
+      <!-- --------------------------------------------------------------- identity -->
+      <header class="aura-identity">
+        <span class="aura-identity__avatar" aria-hidden="true">
+          @if (avatarBroken()) {
+            {{ initials() }}
+          } @else {
+            <img class="aura-identity__avatar-img" [src]="avatarUrl" alt="" (error)="avatarBroken.set(true)">
+          }
+        </span>
+        <div class="aura-identity__text">
+          <h1 class="aura-identity__name">{{ fullName() }}</h1>
+          <p class="aura-identity__meta">
+            @if (memberSince()) {
+              Member since {{ memberSince() }}
+            }
+            @if (memberSince() && orderCount() !== null) {
+              <span class="aura-identity__dot">&middot;</span>
+            }
+            @if (orderCount() !== null) {
+              {{ orderCount() }} {{ orderCount() === 1 ? 'order' : 'orders' }}
+            }
+            @if (role()) {
+              <span class="aura-identity__dot">&middot;</span>
+              <span class="aura-identity__role">{{ role() }}</span>
+            }
+          </p>
+        </div>
+        <button class="aura-btn aura-btn--ghost aura-identity__out" type="button" (click)="logout()">
+          Sign out
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </header>
+
+      <div class="aura-profile__body">
+        <!-- ------------------------------------------------------------------ nav -->
+        <nav class="aura-profile__nav" aria-label="Profile sections">
+          @for (item of sections; track item.id) {
+            <button class="aura-profile__navitem" type="button"
+              [class.is-active]="section() === item.id"
+              [attr.aria-current]="section() === item.id ? 'page' : null"
+              (click)="section.set(item.id)">
+              <i class="bi" [class]="'bi ' + item.icon"></i>
+              {{ item.label }}
+            </button>
+          }
+        </nav>
+
+        <!-- --------------------------------------------------------------- panels -->
+        <div class="aura-profile__panels">
+          @switch (section()) {
+            @case ("profile") {
+              <ng-container [ngTemplateOutlet]="detailsBlock"></ng-container>
+              <ng-container [ngTemplateOutlet]="addressBlock"></ng-container>
+              <ng-container [ngTemplateOutlet]="passwordBlock"></ng-container>
+              <ng-container [ngTemplateOutlet]="notificationsBlock"></ng-container>
+            }
+            @case ("addresses") {
+              <ng-container [ngTemplateOutlet]="addressBlock"></ng-container>
+            }
+            @case ("payment") {
+              <section class="aura-panel">
+                <div class="aura-panel__head">
+                  <h2>Payment methods</h2>
+                  <button class="aura-btn aura-btn--soft aura-btn--sm" type="button" (click)="addCard()">
+                    <i class="bi bi-plus-lg"></i>
+                    Add card
+                  </button>
+                </div>
+                <!-- DEMO: a sample card, so the tab reads like a finished account -->
+                <div class="aura-addresses">
+                  @for (card of cards(); track card.id) {
+                    <article class="aura-address is-default">
+                      <header>
+                        <span class="aura-address__label">
+                          <i class="bi bi-credit-card-2-front"></i>
+                          {{ card.brand }} ending {{ card.last4 }}
+                        </span>
+                        @if (card.isDefault) {
+                          <span class="aura-address__badge">Default</span>
+                        }
+                      </header>
+                      <p class="aura-address__name">Expires {{ card.expiry }}</p>
+                      <p class="aura-address__line">Demo card: only the last four digits are shown, and nothing is stored or sent.</p>
+                    </article>
+                  }
+                </div>
+                @if (cardNotice()) {
+                  <p class="aura-form__note">Cards are demo content in this build. Checkout asks for payment each time.</p>
+                }
+              </section>
+            }
+            @case ("notifications") {
+              <ng-container [ngTemplateOutlet]="notificationsBlock"></ng-container>
+            }
+            @case ("orders") {
+              <section class="aura-panel">
+                <div class="aura-panel__head">
+                  <h2>Order history</h2>
+                  <a class="aura-link-arrow" routerLink="/my-orders">
+                    All orders
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+
+                @if (orderService.myOrders.error()) {
+                  <div class="aura-empty aura-empty--panel">
+                    <span class="aura-empty__icon"><i class="bi bi-cloud-slash"></i></span>
+                    <h3>We could not load your orders</h3>
+                    <p>Please try again in a moment.</p>
+                    <button class="aura-btn aura-btn--primary" type="button" (click)="orderService.myOrders.reload()">Try again</button>
+                  </div>
+                } @else if (orderService.myOrders.isLoading()) {
+                  <div class="aura-skeleton aura-skeleton--row"></div>
+                  <div class="aura-skeleton aura-skeleton--row"></div>
+                } @else if (orderService.myOrders.value()?.data?.length) {
+                  <ul class="aura-orders">
+                    @for (order of orderService.myOrders.value()?.data; track order._id) {
+                      <li class="aura-orders__row">
+                        <span class="aura-orders__id">#{{ order._id.slice(-6) }}</span>
+                        <span class="aura-orders__date">{{ order.createdAt | date : 'mediumDate' }}</span>
+                        <span class="aura-orders__items">{{ order.items.length }} {{ order.items.length === 1 ? 'item' : 'items' }}</span>
+                        <span class="aura-orders__total">{{ order.total | currency : undefined : undefined : '1.0-2' }}</span>
+                        <app-status-badge [status]="order.status"></app-status-badge>
+                        <a class="aura-link-arrow" [routerLink]="['/my-orders', order._id]">Details</a>
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <div class="aura-empty aura-empty--panel">
+                    <span class="aura-empty__icon"><i class="bi bi-bag"></i></span>
+                    <h3>No orders yet</h3>
+                    <p>When you place an order it shows up here with its status.</p>
+                    <a class="aura-btn aura-btn--primary" routerLink="/products">Browse the shop</a>
+                  </div>
+                }
+              </section>
+            }
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="aura-empty">
+        <span class="aura-empty__icon"><i class="bi bi-person-x"></i></span>
+        <h2>You are not logged in</h2>
+        <p>Sign in to see your profile, your addresses and your orders.</p>
+        <div class="aura-empty__actions">
+          <a class="aura-btn aura-btn--primary" routerLink="/auth/login">Log in</a>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- ------------------------------------------------------------------ blocks -->
+<ng-template #detailsBlock>
+  <section class="aura-panel" [appReveal]="0">
+    <div class="aura-panel__head">
+      <h2>Personal details</h2>
+    </div>
+    <form class="aura-form" (submit)="saveDetails($event)" novalidate>
+      <div class="aura-form__grid">
+        <label class="aura-field">
+          <span>First name</span>
+          <input type="text" [value]="firstName()" (input)="firstName.set($any($event.target).value)" autocomplete="given-name" />
+        </label>
+        <label class="aura-field">
+          <span>Last name</span>
+          <input type="text" [value]="lastName()" (input)="lastName.set($any($event.target).value)" autocomplete="family-name" />
+        </label>
+        <label class="aura-field">
+          <span>Email</span>
+          <input type="email" [value]="email()" (input)="email.set($any($event.target).value)" autocomplete="email" />
+        </label>
+        <label class="aura-field">
+          <span>Phone</span>
+          <input type="tel" [value]="phone()" (input)="phone.set($any($event.target).value)" autocomplete="tel" placeholder="Not saved yet" />
+        </label>
+      </div>
+      @if (detailsError()) {
+        <p class="aura-form__note aura-form__note--error" role="alert">{{ detailsError() }}</p>
+      } @else if (detailsSaved()) {
+        <p class="aura-form__note" role="status">
+          <i class="bi bi-check2-circle"></i>
+          Saved on this device. This build has no endpoint to update the account.
+        </p>
+      }
+      <div class="aura-form__actions">
+        <button class="aura-btn aura-btn--primary" type="submit">Save changes</button>
+        <button class="aura-btn aura-btn--ghost" type="button" (click)="cancelDetails()">Cancel</button>
+      </div>
+    </form>
+  </section>
+</ng-template>
+
+<ng-template #addressBlock>
+  <section class="aura-panel" [appReveal]="0">
+    <div class="aura-panel__head">
+      <h2>Addresses</h2>
+      <button class="aura-btn aura-btn--soft aura-btn--sm" type="button" (click)="startAddress()">
+        <i class="bi bi-plus-lg"></i>
+        Add address
+      </button>
+    </div>
+
+    @if (addresses().length) {
+      <div class="aura-addresses">
+        @for (address of addresses(); track address.id) {
+          <article class="aura-address" [class.is-default]="address.isDefault">
+            <header>
+              <span class="aura-address__label">{{ address.label }}</span>
+              @if (address.isDefault) {
+                <span class="aura-address__badge">Default</span>
+              }
+            </header>
+            <p class="aura-address__name">{{ address.name }}</p>
+            <p class="aura-address__line">{{ address.street }}</p>
+            <p class="aura-address__line">{{ address.city }}@if (address.postalCode) {, {{ address.postalCode }}}</p>
+            @if (address.phone) {
+              <p class="aura-address__line">{{ address.phone }}</p>
+            }
+            <div class="aura-address__actions">
+              @if (!address.isDefault) {
+                <button class="aura-linkbtn" type="button" (click)="makeDefault(address.id)">Make default</button>
+              }
+              <button class="aura-linkbtn aura-linkbtn--danger" type="button" (click)="removeAddress(address.id)">Remove</button>
+            </div>
+          </article>
+        }
+      </div>
+    } @else if (!addingAddress()) {
+      <div class="aura-empty aura-empty--panel">
+        <span class="aura-empty__icon"><i class="bi bi-geo-alt"></i></span>
+        <h3>No address saved</h3>
+        <p>Add one here and it stays on this device. Checkout still asks for the shipping address.</p>
+        <button class="aura-btn aura-btn--primary" type="button" (click)="startAddress()">Add your first address</button>
+      </div>
+    }
+
+    @if (addingAddress()) {
+      <form class="aura-form aura-form--nested" (submit)="saveAddress($event)" novalidate>
+        <div class="aura-form__grid">
+          <label class="aura-field">
+            <span>Label</span>
+            <input type="text" [value]="draftLabel()" (input)="draftLabel.set($any($event.target).value)" placeholder="Home, Office" />
+          </label>
+          <label class="aura-field">
+            <span>Full name</span>
+            <input type="text" [value]="draftName()" (input)="draftName.set($any($event.target).value)" autocomplete="name" />
+          </label>
+          <label class="aura-field aura-field--wide">
+            <span>Street</span>
+            <input type="text" [value]="draftStreet()" (input)="draftStreet.set($any($event.target).value)" autocomplete="street-address" />
+          </label>
+          <label class="aura-field">
+            <span>City</span>
+            <input type="text" [value]="draftCity()" (input)="draftCity.set($any($event.target).value)" autocomplete="address-level2" />
+          </label>
+          <label class="aura-field">
+            <span>Postal code</span>
+            <input type="text" [value]="draftPostal()" (input)="draftPostal.set($any($event.target).value)" autocomplete="postal-code" />
+          </label>
+          <label class="aura-field">
+            <span>Phone</span>
+            <input type="tel" [value]="draftPhone()" (input)="draftPhone.set($any($event.target).value)" autocomplete="tel" />
+          </label>
+        </div>
+        @if (addressError()) {
+          <p class="aura-form__note aura-form__note--error" role="alert">{{ addressError() }}</p>
+        }
+        <div class="aura-form__actions">
+          <button class="aura-btn aura-btn--primary" type="submit">Save address</button>
+          <button class="aura-btn aura-btn--ghost" type="button" (click)="addingAddress.set(false)">Cancel</button>
+        </div>
+      </form>
+    }
+  </section>
+</ng-template>
+
+<ng-template #passwordBlock>
+  <section class="aura-panel" [appReveal]="80">
+    <div class="aura-panel__head">
+      <h2>Password</h2>
+    </div>
+    <form class="aura-form" (submit)="updatePassword($event)" novalidate>
+      <div class="aura-form__grid">
+        <label class="aura-field">
+          <span>Current password</span>
+          <input type="password" [value]="currentPassword()" (input)="currentPassword.set($any($event.target).value)" autocomplete="current-password" />
+        </label>
+        <label class="aura-field">
+          <span>New password</span>
+          <input type="password" [value]="newPassword()" (input)="newPassword.set($any($event.target).value)" autocomplete="new-password" />
+        </label>
+      </div>
+      @if (passwordMessage()) {
+        <p class="aura-form__note" [class.aura-form__note--error]="!passwordOk()" role="status">{{ passwordMessage() }}</p>
+      }
+      <div class="aura-form__actions">
+        <button class="aura-btn aura-btn--ghost" type="submit">Update password</button>
+      </div>
+    </form>
+  </section>
+</ng-template>
+
+<ng-template #notificationsBlock>
+  <section class="aura-panel" [appReveal]="0">
+    <div class="aura-panel__head">
+      <h2>Notifications</h2>
+    </div>
+    <ul class="aura-toggles">
+      <li>
+        <div>
+          <strong>Order updates</strong>
+          <small>Shipping and delivery emails</small>
+        </div>
+        <label class="aura-switch">
+          <input type="checkbox" [checked]="orderUpdates()" (change)="orderUpdates.set($any($event.target).checked)" />
+          <span class="aura-switch__track"><span class="aura-switch__dot"></span></span>
+        </label>
+      </li>
+      <li>
+        <div>
+          <strong>New drops</strong>
+          <small>One email a week</small>
+        </div>
+        <label class="aura-switch">
+          <input type="checkbox" [checked]="newDrops()" (change)="newDrops.set($any($event.target).checked)" />
+          <span class="aura-switch__track"><span class="aura-switch__dot"></span></span>
+        </label>
+      </li>
+      <li>
+        <div>
+          <strong>SMS alerts</strong>
+          <small>Delivery day reminders</small>
+        </div>
+        <label class="aura-switch">
+          <input type="checkbox" [checked]="smsAlerts()" (change)="smsAlerts.set($any($event.target).checked)" />
+          <span class="aura-switch__track"><span class="aura-switch__dot"></span></span>
+        </label>
+      </li>
+    </ul>
+    <p class="aura-form__note">These switches stay in the page only. Nothing is sent to the server.</p>
+  </section>
+</ng-template>

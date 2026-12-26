@@ -1,0 +1,126 @@
+
+.aura-error { padding-block: 64px 96px; }
+
+.aura-error__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.aura-error__number {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--aura-font-display);
+  font-size: 7.5rem;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--aura-ink);
+  margin: 10px 0 18px;
+}
+
+.aura-error__number .is-rose { color: var(--aura-rose); }
+
+.aura-error__title {
+  font-size: 2rem;
+  margin: 0 0 14px;
+}
+
+.aura-error__text {
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--aura-ink-soft);
+  margin-bottom: 28px;
+}
+
+.aura-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.aura-error__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.8125rem;
+}
+
+.aura-error__links a {
+  color: var(--aura-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--aura-line-strong);
+  text-underline-offset: 4px;
+}
+
+.aura-error__links a:hover {
+  color: var(--aura-rose);
+  text-decoration-color: var(--aura-rose);
+}
+
+
+.aura-error__art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.aura-error__arch {
+  position: absolute;
+  inset: 0 0 0 0;
+  border-radius: 999px 999px var(--aura-radius-lg) var(--aura-radius-lg);
+  background-image: linear-gradient(160deg, var(--aura-rose-soft), var(--aura-bg-deep));
+  border: 1px solid var(--aura-line);
+}
+
+.aura-error__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 42px;
+  padding: 14px 16px;
+  border-radius: var(--aura-radius);
+  background-color: var(--aura-surface);
+  border: 1px solid var(--aura-line);
+  box-shadow: var(--aura-shadow-md);
+  max-width: 300px;
+}
+
+.aura-error__cardmedia {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border-radius: var(--aura-radius-xs);
+  background-image: linear-gradient(140deg, var(--aura-rose), var(--aura-primary));
+}
+
+.aura-error__card strong {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--aura-ink);
+}
+
+.aura-error__card small {
+  font-size: 0.75rem;
+  color: var(--aura-ink-faint);
+}
+
+@media (max-width: 991.98px) {
+  .aura-error__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .aura-error__number { font-size: 5.5rem; }
+  .aura-error__art { min-height: 260px; order: -1; }
+}
+
+@media (max-width: 575.98px) {
+  .aura-error { padding-block: 32px 56px; }
+  .aura-error__number { font-size: 4.25rem; }
+  .aura-error__title { font-size: 1.625rem; }
+}

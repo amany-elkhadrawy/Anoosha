@@ -1,0 +1,36 @@
+
+<article class="aura-product">
+  <div class="aura-product__media">
+    <img [src]="photo()" [alt]="product()?.name" class="aura-product__img" loading="lazy">
+    @if (isNew()) {
+      <span class="aura-product__new">New</span>
+    }
+    
+    @if (product(); as p) {
+      <button
+        class="aura-product__heart"
+        type="button"
+        [attr.aria-label]="wishlistService.has(p._id) ? 'Remove from saved items' : 'Save for later'"
+        (click)="wishlistService.toggle(p)">
+        @if (wishlistService.has(p._id)) {
+          <i class="bi bi-heart-fill"></i>
+        } @else {
+          <i class="bi bi-heart"></i>
+        }
+      </button>
+    }
+    <ng-content select="[category]"></ng-content>
+  </div>
+
+  <div class="aura-product__body">
+    <h3 class="aura-product__name">{{ product()?.name }}</h3>
+    @if (product()?.category) {
+      <p class="aura-product__cat">{{ product()?.category }}</p>
+    }
+    <p class="aura-product__desc">{{ product()?.description | slice:0:50 }}...</p>
+    <div class="aura-product__foot">
+      <span class="aura-product__price">{{ product()?.price | currency : undefined : undefined : '1.0-2' }}</span>
+    </div>
+    <ng-content select="[button]"></ng-content>
+  </div>
+</article>

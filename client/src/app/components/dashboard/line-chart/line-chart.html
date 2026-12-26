@@ -1,0 +1,17 @@
+<div class="card h-100 shadow-sm">
+  <div class="card-body">
+    <h6 class="card-title">{{title()}}</h6>
+    @if (data().length) {
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-100" style="height: 220px;">
+        <polyline [attr.points]="points()" fill="none" stroke="var(--bs-primary)" stroke-width="2" vector-effect="non-scaling-stroke" />
+      </svg>
+      <div class="d-flex justify-content-between mt-2">
+        @for (item of data(); track item.label) {
+          <small class="text-body-secondary">{{item.label}}</small>
+        }
+      </div>
+    } @else {
+      <p class="text-body-secondary text-center my-5">No data yet</p>
+    }
+  </div>
+</div>

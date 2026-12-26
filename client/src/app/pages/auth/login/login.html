@@ -1,0 +1,39 @@
+
+<div class="p-4">
+  <h1 class="text-center text-primary my-4">Login Form</h1> 
+  <form (submit)="onSubmit($event)">
+    <div class="mb-3"> 
+      <label for="email" class="form-label">email</label>
+      <input
+        type="email"
+        class="form-control"
+        id="email"
+        placeholder="Enter your email"
+        [formField]="loginForm.email"
+        [class.is-invalid]="showError(loginForm.email())"
+      />
+      @if (showError(loginForm.email())) {
+        <small class="text-danger">{{loginForm.email().errors()[0].message}}</small>
+      }
+    </div> <!-- line 17 -->
+    <div class="mb-3">
+      <label for="password" class="form-label">password</label> 
+      <input
+        type="password"
+        class="form-control"
+        id="password"
+        placeholder="Enter your password"
+        [formField]="loginForm.password"
+        [class.is-invalid]="showError(loginForm.password())"
+      />
+      @if (showError(loginForm.password())) {
+        <small class="text-danger">{{loginForm.password().errors()[0].message}}</small>
+      }
+    </div>
+    <div class="d-flex justify-content-end">
+      <a routerLink="/auth/forget-password">forget password ?</a>
+    </div>
+    <button class="btn btn-primary mt-4" [disabled]="loginForm().invalid() || loginForm().submitting()">Login</button> 
+  </form>
+  <p class="mt-4 text-center">Are you already have account ? <a class="text-decoration-none" routerLink="/auth/signup">signup</a></p>
+</div>

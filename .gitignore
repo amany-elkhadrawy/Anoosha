@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+
+# environment files and secrets
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+out-tsc/
+.angular/
+tmp/
+
+# logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# test output
+coverage/
+
+# editors and OS files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db
+
+# archives
+*.zip

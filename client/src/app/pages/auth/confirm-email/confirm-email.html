@@ -1,0 +1,21 @@
+<div class="p-4">
+  <h1 class="text-center text-primary my-4">Confirm Email Form</h1>
+  <form (submit)="onSubmit($event)">
+    <div class="mb-3">
+      <label for="confirmOTP" class="form-label">confirm OTP</label>
+      <input
+        type="text"
+        class="form-control"
+        id="confirmOTP"
+        placeholder="Enter your OTP"
+        [formField]="confirmEmailForm.confirmOTP"
+        [class.is-invalid]="showError(confirmEmailForm.confirmOTP())"
+      />
+      @if (showError(confirmEmailForm.confirmOTP())) {
+        <small class="text-danger">{{confirmEmailForm.confirmOTP().errors()[0].message}}</small>
+      }
+    </div>
+   
+    <button class="btn btn-primary mt-4">Confirm</button>
+  </form>
+</div>

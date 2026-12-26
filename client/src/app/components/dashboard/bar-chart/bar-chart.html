@@ -1,0 +1,16 @@
+<section class="chart">
+  <h6 class="chart__title">{{ title() }}</h6>
+  @if (data().length) {
+    <div class="chart__bars">
+      @for (item of data(); track item.label) {
+        <div class="chart__col">
+          <small class="chart__num">{{ item.value }}</small>
+          <div class="chart__bar" [style.height]="height(item.value)"></div>
+          <small class="chart__label">{{ item.label }}</small>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="chart__empty">No data yet</p>
+  }
+</section>

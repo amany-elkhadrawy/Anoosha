@@ -1,0 +1,44 @@
+<div class="aura-page aura-error">
+  <div class="container">
+    <div class="aura-error__grid">
+      <div class="aura-error__copy">
+        <span class="aura-eyebrow">Error 404</span>
+
+        <h1 class="aura-error__number">
+          <span>4</span><span class="is-rose">0</span><span>4</span>
+        </h1>
+
+        <h2 class="aura-error__title">This page went out of stock.</h2>
+
+        <p class="aura-error__text">
+          The link may be old, or the piece may have retired. Try the shop, or head back to the start.
+        </p>
+
+        <div class="aura-error__actions">
+          <button class="aura-btn aura-btn--primary" type="button" (click)="backToHome()">
+            Back to home
+            <i class="bi bi-arrow-right"></i>
+          </button>
+          <a class="aura-btn aura-btn--ghost" routerLink="/products">Shop all</a>
+        </div>
+
+        <div class="aura-error__links">
+          <a routerLink="/products">Browse the shop</a>
+          <a routerLink="/cart">Your bag</a>
+          <a routerLink="/about">About us</a>
+        </div>
+      </div>
+
+      <div class="aura-error__art" aria-hidden="true">
+        <span class="aura-error__arch"></span>
+        <div class="aura-error__card">
+          <span class="aura-error__cardmedia"></span>
+          <div>
+            <strong>Fresh from the shop</strong>
+            <small>New pieces every Thursday</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
