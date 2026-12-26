@@ -8,6 +8,9 @@ interface IFeaturedProduct {
   image?: { url?: string }
 }
 
+/* A dark piece so the thumbnail reads against the pale card. */
+const FEATURED_ID = '6b240f9710aeb528e7c72692'
+
 @Component({
   imports: [RouterLink],
   selector: 'app-error',
@@ -16,10 +19,10 @@ interface IFeaturedProduct {
 })
 export class Error {
   private router = inject(Router)
-  products = httpResource<{ data: IFeaturedProduct[] }>(() => `${environment.apiLink}/products?limit=1`)
+  products = httpResource<{ data: IFeaturedProduct }>(() => `${environment.apiLink}/products/${FEATURED_ID}`)
   imageFailed = signal(false)
 
-  featured = computed(() => this.products.value()?.data?.[0])
+  featured = computed(() => this.products.value()?.data)
   featuredName = computed(() => this.featured()?.name ?? 'The current drop')
   featuredImage = computed(() => this.imageFailed() ? '' : (this.featured()?.image?.url ?? ''))
 
