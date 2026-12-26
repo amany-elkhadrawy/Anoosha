@@ -56,5 +56,6 @@ export const routes: Routes = [
     {path : "users" , component : ManageUsers},
     {path : "orders" , component : ManageOrders},
   ]},
+  {path: "dashboard" , redirectTo : "admin" , pathMatch:"full"},
   {path: "**" , component:Error}, 
 ];
