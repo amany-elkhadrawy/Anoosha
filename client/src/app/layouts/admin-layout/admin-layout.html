@@ -1,6 +1,36 @@
 <div class="admin-shell">
-  <app-sidebar></app-sidebar>
+  <app-sidebar [open]="menuOpen()" (close)="closeMenu()"></app-sidebar>
+
   <div class="admin-content">
+    <header class="admin-mobilebar">
+      <span class="admin-mobilebar__brand">
+        <span class="admin-mobilebar__mark" aria-hidden="true"></span>
+        Anoosha
+      </span>
+      <button type="button" class="admin-mobilebar__menu" (click)="openMenu()" aria-label="Open menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </header>
+
     <router-outlet></router-outlet>
   </div>
+
+  <nav class="admin-tabbar">
+    <a class="admin-tabbar__item" routerLink="/admin/dashboard" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-grid" aria-hidden="true"></i>
+      <span>Dashboard</span>
+    </a>
+    <a class="admin-tabbar__item" routerLink="/admin/products" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-box-seam" aria-hidden="true"></i>
+      <span>Products</span>
+    </a>
+    <a class="admin-tabbar__item" routerLink="/admin/users" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-people" aria-hidden="true"></i>
+      <span>Users</span>
+    </a>
+    <a class="admin-tabbar__item" routerLink="/admin/orders" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-bag" aria-hidden="true"></i>
+      <span>Orders</span>
+    </a>
+  </nav>
 </div>
