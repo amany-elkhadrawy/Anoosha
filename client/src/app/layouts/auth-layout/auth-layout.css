@@ -60,3 +60,40 @@
     padding: 0.5rem 0.75rem 1.25rem;
   }
 }
+
+:host ::ng-deep .form-control {
+  background-color: #ffffff;
+  border: 1px solid var(--aura-line);
+  border-radius: var(--aura-radius-sm);
+  color: var(--aura-ink);
+  box-shadow: none;
+}
+
+:host ::ng-deep .form-control:focus {
+  background-color: #ffffff;
+  border-color: var(--aura-rose);
+  box-shadow: var(--aura-ring);
+}
+
+:host ::ng-deep .btn-primary {
+  background-color: var(--aura-primary);
+  border-color: var(--aura-primary);
+  color: var(--aura-primary-ink);
+  box-shadow: var(--aura-shadow-sm);
+}
+
+:host ::ng-deep .btn-primary:hover,
+:host ::ng-deep .btn-primary:focus-visible {
+  background-color: var(--aura-primary-hover);
+  border-color: var(--aura-primary-hover);
+  color: var(--aura-primary-ink);
+}
+
+:host ::ng-deep .btn-primary:disabled,
+:host ::ng-deep .btn-primary.disabled {
+  background-color: var(--aura-rose-soft);
+  border-color: var(--aura-line);
+  color: var(--aura-primary);
+  opacity: 1;
+  box-shadow: none;
+}
