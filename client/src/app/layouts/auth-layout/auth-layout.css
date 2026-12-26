@@ -31,7 +31,7 @@
 }
 
 /* Dark theme: the panel has to belong to the dark canvas, rose stays the accent. */
-[data-theme="dark"] .auth-art {
+:host-context([data-theme="dark"]) .auth-art {
   --panel-ink: #fdf7fa;
   --panel-soft: #e9c4d0;
   --panel-rule: rgba(255, 255, 255, 0.32);
