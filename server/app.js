@@ -25,8 +25,14 @@ app.use(rateLimiter({
 }))
 
 
+// the client origin(s) allowed to call this API, comma separated
+const allowedOrigins = (process.env.CLIENT_URL || process.env.FRONTEND_LINK || "*")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+
 app.use(cors({
-    origin:"*"
+    origin: allowedOrigins.includes("*") ? "*" : allowedOrigins
 }))
 
 
