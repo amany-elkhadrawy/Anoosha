@@ -99,6 +99,18 @@
   flex: 0 0 auto;
   border-radius: var(--aura-radius-xs);
   background-image: linear-gradient(140deg, var(--aura-rose), var(--aura-primary));
+  display: block;
+  object-fit: cover;
+}
+
+.aura-error__cardmedia--text {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  font-size: 0.56rem;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--aura-primary-ink);
 }
 
 .aura-error__card strong {
