@@ -24,6 +24,9 @@ export class AuthService {
   async forgetPassword (data:Pick<IUser,"email">) {
     return await firstValueFrom(this.http.post(`${this.apiLink}/forget-password`,data))
   }
+  async resendOTP (data:Pick<IUser,"email">) {
+    return await firstValueFrom(this.http.post(`${this.apiLink}/resend-otp`,data))
+  }
   async resetPassword (data:Pick<IUser,"password">) {
     return await firstValueFrom(this.http.patch(`${this.apiLink}/reset-password/${this.resetToken()}`,data))
   }
