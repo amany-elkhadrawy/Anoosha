@@ -149,11 +149,18 @@
 }
 
 .stat--plum .stat__label,
-.stat--plum .stat__icon { color: rgba(32, 16, 26, 0.78); }
+.stat--plum .stat__icon { color: rgba(255, 255, 255, 0.82); }
 
 .stat--plum .stat__value { color: var(--aura-primary-ink); }
 
-.stat--plum .stat__note { color: rgba(32, 16, 26, 0.82); }
+.stat--plum .stat__note { color: rgba(255, 255, 255, 0.86); }
+
+/* The plum card is dark in the light theme and pink in the dark theme,
+   so its muted text has to flip with the theme. */
+:host-context([data-theme="dark"]) .stat--plum .stat__label,
+:host-context([data-theme="dark"]) .stat--plum .stat__icon { color: rgba(32, 16, 26, 0.78); }
+
+:host-context([data-theme="dark"]) .stat--plum .stat__note { color: rgba(32, 16, 26, 0.82); }
 
 /* -------------------------------------------------------------- panels */
 .dash__panels {
