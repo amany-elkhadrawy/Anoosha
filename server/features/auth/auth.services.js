@@ -18,7 +18,7 @@ class Authservice {
         //save user
         const user = await User.create({name,email,password,confirmOTP,confirmOTPExpired})
         //send OTP to user
-        await sendEmail(user.email,"confirm email",user.name,OTP)
+        await sendEmail(user.email,"Your Anoosha verification code",user.name,OTP)
         return user
     }
 
@@ -68,7 +68,7 @@ class Authservice {
         user.confirmOTPExpired = new Date(Date.now() + 10 * 60 * 1000);
         await user.save();
 
-        await sendEmail(user.email, "cresend OTP", user.name, OTP);
+        await sendEmail(user.email, "Your new Anoosha verification code", user.name, OTP);
 
         return  `new OTP send to your email`;
     }
@@ -130,9 +130,9 @@ class Authservice {
 
     const findUser = await User.findOne({ resetToken });
     if (!findUser || !findUser.resetTokenExpired || findUser.resetTokenExpired.getTime() < Date.now())
-        throw new AppError(400, "Invalid or Expired Token");
+        throw new Apperror(400, "Invalid or Expired Token");
 
-    if (password.length < 6) throw new AppError(400, "password must be 6 char or more");
+    if (password.length < 6) throw new Apperror(400, "password must be 6 char or more");
 
     findUser.password = password;
     findUser.resetTokenExpired = undefined;
