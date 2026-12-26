@@ -4,9 +4,13 @@ const {customAlphabet}=require("nanoid")
 const bcrypt =require("bcryptjs")
 const sendEmail = require("../../utils/sendEmail")
 const crypto =require("crypto")
+
+// Emails are compared by value, so a stray space or capital must not lock a user out.
+const normaliseEmail = (email) => String(email || "").trim().toLowerCase()
 class Authservice {
     static async signup(body,file){
-        const {name,email,password}=body
+        const {name,password}=body
+        const email = normaliseEmail(body.email)
         //check if email exit
         const findUser = await User.findOne({email})
         if(findUser) throw new Apperror(409,`This email is already exists`)
@@ -28,7 +32,8 @@ class Authservice {
     
 
     static async confirmEmail(body) {
-        const { email, confirmOTP } = body;
+        const { confirmOTP } = body;
+        const email = normaliseEmail(body.email);
         //check if email exists
         const user = await User.findOne({ email });
         if (!user) throw new Apperror(404, `No user found with this email`);
@@ -56,7 +61,7 @@ class Authservice {
 
 
     static async resendOTP(body) {
-        const { email } = body;
+        const email = normaliseEmail(body.email);
 
         const user = await User.findOne({ email });
         if (!user) throw new Apperror(404, `No user found with this email`);
@@ -77,7 +82,8 @@ class Authservice {
 
 
     static async login(body) {
-        const { email, password } = body
+        const { password } = body
+        const email = normaliseEmail(body.email)
         //check if email exists
         const user = await User.findOne({ email }).select("+password")
         if (!user) throw new Apperror(401, `Invalid email or password`)
@@ -99,11 +105,21 @@ class Authservice {
         return user
     }
 
+    static async updateMe(id, body) {
+        const user = await User.findById(id)
+        if (!user) throw new Apperror(404, `user not found`)
+        const name = typeof body?.name === "string" ? body.name.trim() : ""
+        if (!name) throw new Apperror(400, `Name cannot be empty`)
+        user.name = name
+        await user.save()
+        return user
+    }
+
 
 
     
     static async forgetPassword(body) {
-        const { email } = body;
+        const email = normaliseEmail(body.email);
         //check if email exist
         const findUser = await User.findOne({ email });
         if (!findUser)
