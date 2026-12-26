@@ -94,13 +94,15 @@
 }
 
 .aura-error__cardmedia {
-  width: 46px;
-  height: 46px;
+  width: 54px;
+  height: 54px;
   flex: 0 0 auto;
   border-radius: var(--aura-radius-xs);
-  background-image: linear-gradient(140deg, var(--aura-rose), var(--aura-primary));
+  background-color: var(--aura-bg-deep);
+  border: 1px solid var(--aura-line);
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 4px;
 }
 
 .aura-error__cardmedia--text {
@@ -110,6 +112,7 @@
   font-size: 0.56rem;
   line-height: 1.15;
   text-align: center;
+  background-image: linear-gradient(140deg, var(--aura-rose), var(--aura-primary));
   color: var(--aura-primary-ink);
 }
 
