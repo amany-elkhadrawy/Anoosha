@@ -8,7 +8,7 @@ export const roleGuard: CanActivateFn = (route, state) => {
   const router = inject(Router)
 
   const payload = authService.getPayloadFromToken()
-  if (!payload) router.createUrlTree(["/auth/login"])
+  if (!payload) return router.createUrlTree(["/auth/login"])
     const routeRole = route.data["role"]
   if (payload.role === routeRole) {
     return true
