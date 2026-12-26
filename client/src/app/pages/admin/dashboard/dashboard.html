@@ -1,33 +1,164 @@
-<div class="container py-5">
-  <header class="aura-pagehead">
-    <div>
-      <span class="aura-eyebrow">Admin</span>
-      <h1>Dashboard</h1>
-      <p>The shop at a glance: what is in stock, who is buying, and what came in this week.</p>
+<div class="dash">
+  <header class="dash__head">
+    <div class="dash__intro">
+      <span class="dash__eyebrow">Overview</span>
+      <h1 class="dash__title">Dashboard</h1>
+      <p class="dash__lede">The shop at a glance: what is in stock, who is buying, and what came in this week.</p>
+    </div>
+    <div class="dash__tools">
+      <span class="dash__range">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        {{ rangeLabel() || 'Last 7 days' }}
+      </span>
+      <a class="dash__add" routerLink="/admin/products" aria-label="Add a product">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      </a>
     </div>
   </header>
 
   @if (statsService.stats.error()) {
-    <div class="aura-card aura-card__pad">
-      <p class="mb-0">Can't load data, please try again.</p>
-    </div>
-  } @else if (statsService.stats.isLoading()) {
-    <div class="dash-grid">
-      @for (p of [1, 2, 3, 4]; track $index) {
-        <app-placeholder></app-placeholder>
+    <p class="dash__error">Can't load the numbers right now. Refresh to try again.</p>
+  }
+
+  <section class="dash__stats">
+    <article class="stat">
+      <div class="stat__top">
+        <span class="stat__label">Products</span>
+        <i class="bi bi-box-seam stat__icon" aria-hidden="true"></i>
+      </div>
+      <strong class="stat__value">{{ stats()?.products ?? '—' }}</strong>
+      <span class="stat__note">in the catalogue</span>
+    </article>
+
+    <article class="stat stat--blush">
+      <div class="stat__top">
+        <span class="stat__label">Users</span>
+        <i class="bi bi-people stat__icon" aria-hidden="true"></i>
+      </div>
+      <strong class="stat__value">{{ stats()?.users ?? '—' }}</strong>
+      <span class="stat__note">registered accounts</span>
+    </article>
+
+    <article class="stat">
+      <div class="stat__top">
+        <span class="stat__label">Orders</span>
+        <i class="bi bi-bag stat__icon" aria-hidden="true"></i>
+      </div>
+      <strong class="stat__value">{{ stats()?.orders ?? '—' }}</strong>
+      <span class="stat__note">{{ weekOrders() }} in the last 7 days</span>
+    </article>
+
+    <article class="stat stat--plum">
+      <div class="stat__top">
+        <span class="stat__label">Revenue</span>
+        <i class="bi bi-cash-stack stat__icon" aria-hidden="true"></i>
+      </div>
+      <strong class="stat__value">{{ (stats()?.revenue ?? 0) | currency }}</strong>
+      <span class="stat__note">{{ weekRevenue() | currency }} in the last 7 days</span>
+    </article>
+  </section>
+
+  <section class="dash__panels">
+    <article class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title">Orders by status</h2>
+        <span class="panel__meta">{{ stats()?.orders ?? 0 }} orders</span>
+      </div>
+      @if (statusRows().length) {
+        <ul class="bars">
+          @for (row of statusRows(); track row.label) {
+            <li class="bars__row">
+              <span class="bars__label">{{ row.label }}</span>
+              <span class="bars__track">
+                <span class="bars__fill" [class.bars__fill--plum]="row.isMax" [style.width.%]="row.pct"></span>
+              </span>
+              <span class="bars__value">{{ row.value }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="panel__empty">No orders yet.</p>
       }
-    </div>
-  } @else if (stats(); as stats) {
-    <div class="dash-grid">
-      <app-stat-card label="Products" [value]="stats.products" icon="bi bi-box-seam"></app-stat-card>
-      <app-stat-card label="Users" [value]="stats.users" icon="bi bi-people"></app-stat-card>
-      <app-stat-card label="Orders" [value]="stats.orders" icon="bi bi-bag-check"></app-stat-card>
-      <app-stat-card label="Revenue" [value]="stats.revenue | currency" icon="bi bi-cash-stack"></app-stat-card>
+    </article>
+
+    <article class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title">Revenue last 7 days</h2>
+        <span class="panel__meta">{{ weekRevenue() | currency }} total</span>
+      </div>
+      @if (points().length) {
+        <div class="line">
+          <svg class="line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="line__area" [attr.points]="areaPoints()"></polygon>
+            <polyline class="line__stroke" [attr.points]="linePoints()" vector-effect="non-scaling-stroke"></polyline>
+          </svg>
+          <div class="line__labels">
+            @for (point of points(); track point.label) {
+              <span>{{ point.label }}</span>
+            }
+          </div>
+        </div>
+      } @else {
+        <p class="panel__empty">No revenue yet.</p>
+      }
+    </article>
+  </section>
+
+  <section class="panel panel--orders">
+    <div class="panel__head">
+      <h2 class="panel__title">Recent orders</h2>
+      <span class="panel__meta">Latest {{ recentOrders().length || 5 }}</span>
     </div>
 
-    <div class="dash-charts">
-      <app-bar-chart title="Orders by status" [data]="statusData()"></app-bar-chart>
-      <app-line-chart title="Revenue last 7 days" [data]="daysData()"></app-line-chart>
-    </div>
-  }
+    @if (orderService.orders.error()) {
+      <p class="panel__empty">Orders are not available right now.</p>
+    } @else if (orderService.orders.isLoading()) {
+      <p class="panel__empty">Loading orders…</p>
+    } @else if (recentOrders().length) {
+      <table class="orders">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Item</th>
+            <th>Date</th>
+            <th class="is-right">Total</th>
+            <th class="is-right">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of recentOrders(); track order._id) {
+            <tr>
+              <td class="orders__id">{{ orderLabel(order._id) }}</td>
+              <td>{{ order.user?.name }}</td>
+              <td class="orders__item">{{ itemsLabel(order) }}</td>
+              <td>{{ order.createdAt | date : 'd MMM' }}</td>
+              <td class="is-right">{{ order.total | currency }}</td>
+              <td class="is-right">
+                <span class="pill" [attr.data-status]="order.status">{{ order.status }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <ul class="orders-mobile">
+        @for (order of recentOrders(); track order._id) {
+          <li class="orders-mobile__row">
+            <div class="orders-mobile__top">
+              <span class="orders__id">{{ orderLabel(order._id) }}</span>
+              <span class="orders-mobile__total">{{ order.total | currency }}</span>
+            </div>
+            <div class="orders-mobile__mid">{{ order.user?.name }} · {{ itemsLabel(order) }}</div>
+            <div class="orders-mobile__bottom">
+              <span>{{ order.createdAt | date : 'd MMM' }}</span>
+              <span class="pill" [attr.data-status]="order.status">{{ order.status }}</span>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="panel__empty">No orders yet.</p>
+    }
+  </section>
 </div>
