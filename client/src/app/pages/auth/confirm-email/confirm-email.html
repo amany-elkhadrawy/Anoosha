@@ -1,5 +1,10 @@
 <div class="p-4">
   <h1 class="text-center text-primary my-4">Confirm Email Form</h1>
+  @if (email()) {
+    <p class="text-center">We sent a 6-digit code to <strong>{{ email() }}</strong></p>
+  } @else {
+    <p class="text-center">We do not have your email. <a routerLink="/auth/signup">Sign up again</a></p>
+  }
   <form (submit)="onSubmit($event)">
     <div class="mb-3">
       <label for="confirmOTP" class="form-label">confirm OTP</label>
@@ -15,7 +20,9 @@
         <small class="text-danger">{{confirmEmailForm.confirmOTP().errors()[0].message}}</small>
       }
     </div>
-   
     <button class="btn btn-primary mt-4">Confirm</button>
   </form>
+  <button type="button" class="btn btn-link mt-2 px-0" [disabled]="!email() || resending()" (click)="resend()">
+    {{ resending() ? 'Sending...' : 'Resend code' }}
+  </button>
 </div>
