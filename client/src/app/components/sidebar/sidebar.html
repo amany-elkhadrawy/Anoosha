@@ -1,9 +1,31 @@
-<div class="admin-sidebar vh-100 position-fixed top-0 start-0 text-bg-primary">
-  <h2 class="text-center my-4">Admin Dashboard</h2>
-  <ul class="admin-nav list-unstyled d-flex flex-column mt-4">
-    <li routerLink="/admin/dashboard" routerLinkActive="fw-bold" [routerLinkActiveOptions]="{exact:true}" class="p-3 d-flex gap-3 align-items-center"><i class="bi bi-gear text-light fs-5"></i><a class="text-decoration-none text-light">Dashboard</a></li>
-    <li class="p-3 d-flex gap-3 align-items-center"><i class="bi bi-cart text-light fs-5"></i><a class="text-decoration-none text-light" routerLink="/admin/products" routerLinkActive="fw-bold" [routerLinkActiveOptions]="{exact:true}">Manage Products</a></li>
-    <li class="p-3 d-flex gap-3 align-items-center"><i class="bi bi-person text-light fs-5"></i><a class="text-decoration-none text-light" routerLink="/admin/users" routerLinkActive="fw-bold" [routerLinkActiveOptions]="{exact:true}">Manage Users</a></li>
-    <li class="p-3 d-flex gap-3 align-items-center"><i class="bi bi-bag-check text-light fs-5"></i><a class="text-decoration-none text-light" routerLink="/admin/orders" routerLinkActive="fw-bold" [routerLinkActiveOptions]="{exact:true}">Manage Orders</a></li>
-  </ul>
+<button type="button" class="rail-backdrop" [class.is-open]="open()" (click)="close.emit()" aria-label="Close menu"></button>
+
+<div class="rail" [class.is-open]="open()">
+  <a class="rail__brand" routerLink="/admin/dashboard" aria-label="Anoosha admin">
+    <span class="rail__mark" aria-hidden="true"></span>
+    <span class="rail__brandname">Anoosha</span>
+  </a>
+
+  <nav class="rail__nav">
+    <a class="rail__item" routerLink="/admin/dashboard" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-grid" aria-hidden="true"></i>
+      <span>Dashboard</span>
+    </a>
+    <a class="rail__item" routerLink="/admin/products" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-box-seam" aria-hidden="true"></i>
+      <span>Products</span>
+    </a>
+    <a class="rail__item" routerLink="/admin/users" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-people" aria-hidden="true"></i>
+      <span>Users</span>
+    </a>
+    <a class="rail__item" routerLink="/admin/orders" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-bag" aria-hidden="true"></i>
+      <span>Orders</span>
+    </a>
+  </nav>
+
+  <button type="button" class="rail__close" (click)="close.emit()" aria-label="Close menu">
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
 </div>
