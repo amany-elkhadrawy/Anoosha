@@ -19,6 +19,7 @@
   --aura-primary-hover: #3d182b;
   --aura-primary-ink: #ffffff;
   --aura-rose: #e86a87;
+  --aura-rose-ink: #b8385a;
   --aura-rose-strong: #f36891;
   --aura-rose-soft: #f8dde4;
 
@@ -73,6 +74,7 @@
   --aura-primary-ink: #20101a;
   --aura-rose: #ef6586;
   --aura-rose-strong: #f6809a;
+  --aura-rose-ink: #f6809a;
   --aura-rose-soft: rgba(239, 101, 134, 0.16);
 
   --aura-line: rgba(255, 255, 255, 0.1);
@@ -319,7 +321,7 @@ hr {
 .btn-danger {
   background-color: transparent;
   border-color: transparent;
-  color: var(--aura-rose);
+  color: var(--aura-rose-ink);
 }
 
 .aura-btn--danger:hover,
@@ -328,7 +330,7 @@ hr {
 .btn-danger:focus-visible {
   background-color: var(--aura-rose-soft);
   border-color: transparent;
-  color: var(--aura-rose);
+  color: var(--aura-rose-ink);
 }
 
 .aura-link-arrow {
@@ -488,7 +490,7 @@ hr {
 }
 
 .text-body-secondary { color: var(--aura-ink-soft) !important; }
-.text-danger { color: var(--aura-rose) !important; }
+.text-danger { color: var(--aura-rose-ink) !important; }
 .text-primary { color: var(--aura-primary) !important; }
 .bg-body-tertiary { background-color: var(--aura-surface) !important; }
 
