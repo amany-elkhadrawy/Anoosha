@@ -32,10 +32,19 @@
       <div class="aura-error__art" aria-hidden="true">
         <span class="aura-error__arch"></span>
         <div class="aura-error__card">
-          <span class="aura-error__cardmedia"></span>
+          @if (featuredImage()) {
+            <img
+              class="aura-error__cardmedia"
+              [src]="featuredImage()"
+              [alt]="featuredName()"
+              (error)="imageFailed.set(true)"
+            />
+          } @else {
+            <span class="aura-error__cardmedia aura-error__cardmedia--text">{{ featuredName() }}</span>
+          }
           <div>
             <strong>Fresh from the shop</strong>
-            <small>New pieces every Thursday</small>
+            <small>{{ featuredImage() ? featuredName() : 'New pieces every Thursday' }}</small>
           </div>
         </div>
       </div>
