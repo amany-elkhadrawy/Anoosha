@@ -13,7 +13,7 @@
     <p class="text-danger">Could not load users. Is the API running?</p>
   } @else {
     <div class="aura-card">
-      <div class="table-responsive">
+      <div class="table-responsive users-table">
         <table class="table mb-0">
           <thead>
             <tr>
@@ -26,8 +26,8 @@
           <tbody>
             @for (user of users.value()?.data ?? []; track user._id) {
               <tr>
-                <td>{{ user.name }}</td>
-                <td>{{ user.email }}</td>
+                <td class="users__name">{{ user.name }}</td>
+                <td class="users__email">{{ user.email }}</td>
                 <td>{{ user.role }}</td>
                 <td>{{ user.isConfirmed ? 'yes' : 'no' }}</td>
               </tr>
@@ -39,7 +39,21 @@
           </tbody>
         </table>
       </div>
+
+      <ul class="users-list">
+        @for (user of users.value()?.data ?? []; track user._id) {
+          <li class="users-list__row">
+            <span class="users-list__name">{{ user.name }}</span>
+            <span class="users-list__email">{{ user.email }}</span>
+            <span class="users-list__meta">
+              <span class="users-list__role">{{ user.role }}</span>
+              <span class="users-list__confirmed">{{ user.isConfirmed ? 'confirmed' : 'not confirmed' }}</span>
+            </span>
+          </li>
+        } @empty {
+          <li class="users-list__empty">No users yet.</li>
+        }
+      </ul>
     </div>
   }
 </div>
-
