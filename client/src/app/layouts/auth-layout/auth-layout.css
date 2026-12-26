@@ -1,0 +1,51 @@
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background-color: var(--aura-bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--aura-surface);
+}
+
+.auth-art {
+  flex: 0 0 42%;
+  background: linear-gradient(160deg, var(--aura-primary) 0%, #8c4a5e 100%);
+}
+
+.auth-form {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.auth-form h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 767.98px) {
+  .auth-shell {
+    align-items: flex-start;
+    padding: 1rem 0.75rem;
+  }
+
+  .auth-art {
+    display: none;
+  }
+
+  .auth-card {
+    max-width: 100%;
+  }
+
+  .auth-form {
+    padding: 0.5rem 0.75rem 1.25rem;
+  }
+}
