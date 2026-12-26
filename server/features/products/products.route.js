@@ -15,7 +15,7 @@ router.route("/").get(getAllProducts).post(
     validate(addProduct),productImages,createProduct)
 router.route("/deleted-products").get(auth,restrictTo("admin"),getDeletedProducts)
 router.route("/get-states").get(getStates)
-router.route("/:id").get(auth,restrictTo("admin","user"),getOneProduct).patch(
+router.route("/:id").get(getOneProduct).patch(
     auth,restrictTo("admin"),
     upload("products").fields([{ name: "image", maxCount: 1 }, { name: "images", maxCount: 5 }]),
     validate(editProduct),productImages,updateProduct).delete(auth,restrictTo("admin"),deleteProduct)
