@@ -37,16 +37,17 @@ export class Signup {
   }
 
   onSubmit(event:SubmitEvent) {
-    try {
-      event.preventDefault()
-      submit(this.signupForm, async (res) => {
-        const response = await this.authService.signup(res().value())
-        toast.success('Signup successfully,please check your email to confirm')
+    event.preventDefault()
+    submit(this.signupForm, async (res) => {
+      try {
+        await this.authService.signup(res().value())
+        sessionStorage.setItem('email', res().value().email)
+        toast.success('Account created. Check your email for the 6-digit code.')
         this.router.navigateByUrl('/auth/confirm-email')
-      })
-    } catch (error:any) {
-      console.error(error);
-      toast.error(error.error.message)
-    }
+      } catch (error:any) {
+        console.error(error);
+        toast.error(error.error.message)
+      }
+    })
   }
 }
