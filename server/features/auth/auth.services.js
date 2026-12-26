@@ -99,6 +99,16 @@ class Authservice {
         return user
     }
 
+    static async updateMe(id, body) {
+        const user = await User.findById(id)
+        if (!user) throw new Apperror(404, `user not found`)
+        const name = typeof body?.name === "string" ? body.name.trim() : ""
+        if (!name) throw new Apperror(400, `Name cannot be empty`)
+        user.name = name
+        await user.save()
+        return user
+    }
+
 
 
     
