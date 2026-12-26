@@ -33,6 +33,11 @@
     <div class="d-flex justify-content-end">
       <a routerLink="/auth/forget-password">Forgot password?</a>
     </div>
+    @if (needsConfirm()) {
+      <div class="d-flex justify-content-end mt-2">
+        <button type="button" class="btn btn-link p-0" (click)="resendCode()">Send the code again</button>
+      </div>
+    }
     <button class="btn btn-primary mt-4" [disabled]="loginForm().invalid() || loginForm().submitting()">Login</button> 
   </form>
   <p class="mt-4 text-center">Don't have an account? <a class="text-decoration-none" routerLink="/auth/signup">Sign up</a></p>
