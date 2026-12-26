@@ -121,11 +121,19 @@
 
 :host ::ng-deep .btn-primary:disabled,
 :host ::ng-deep .btn-primary.disabled {
-  background-color: var(--aura-primary);
-  border-color: var(--aura-primary);
-  color: var(--aura-primary-ink);
-  opacity: 0.6;
+  background-color: #f0c3d0;
+  border-color: #e0a9ba;
+  color: #7c2f47;
+  opacity: 1;
   box-shadow: none;
+}
+
+/* Dark theme: a disabled button has to read as a button, not as a ghost. */
+:host-context([data-theme="dark"]) ::ng-deep .btn-primary:disabled,
+:host-context([data-theme="dark"]) ::ng-deep .btn-primary.disabled {
+  background-color: rgba(229, 115, 140, 0.22);
+  border-color: rgba(229, 115, 140, 0.48);
+  color: #f3d3dc;
 }
 
 @media (max-width: 767.98px) {
