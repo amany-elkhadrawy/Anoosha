@@ -16,6 +16,9 @@ export class Login {
 
   authService = inject(AuthService)
   router = inject(Router)
+  // set when the API says the account exists but the email is not confirmed
+  needsConfirm = signal(false)
+
   loginModel = signal<Pick<IUser,"email"|"password">>({
     email : "",
     password : ""
@@ -45,11 +48,29 @@ export class Login {
         }
         console.log(response);
       } catch (error:any) {
-        toast.error(error.error.message)
+        const message = error?.error?.message || 'Could not log in, please try again'
+        this.needsConfirm.set(String(message).toLowerCase().includes('confirm'))
+        toast.error(message)
         console.error(error);
       }
     })
   }
 
+  // an unconfirmed account can ask for a fresh code straight from the login page
+  async resendCode () {
+    const email = this.loginModel().email?.trim()
+    if (!email) {
+      toast.error('Enter your email first')
+      return
+    }
+    try {
+      await this.authService.resendOTP({ email })
+      sessionStorage.setItem('email', email)
+      toast.success('A new code is on its way, check your email')
+      this.router.navigateByUrl('/auth/confirm-email')
+    } catch (error:any) {
+      toast.error(error?.error?.message || 'Could not send the code, please try again')
+    }
+  }
 
 }
