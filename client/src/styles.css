@@ -576,6 +576,29 @@ hr {
   color: var(--aura-ink);
 }
 
+.btn:disabled,
+.btn.disabled,
+.aura-btn:disabled,
+.aura-btn.disabled {
+  opacity: 1;
+  --bs-btn-disabled-opacity: 1;
+}
+
+.aura-btn--primary:disabled,
+.aura-btn--primary.disabled {
+  background-color: #f0c3d0;
+  border-color: #e0a9ba;
+  color: #7c2f47;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .aura-btn--primary:disabled,
+[data-theme="dark"] .aura-btn--primary.disabled {
+  background-color: rgba(229, 115, 140, 0.22);
+  border-color: rgba(229, 115, 140, 0.48);
+  color: #f3d3dc;
+}
+
 .aura-qty button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
