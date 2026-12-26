@@ -34,7 +34,7 @@ export const routes: Routes = [
     {path: "about" , component:About},
     {path: "products" , component:Products},
     {path: "me" , component:Profile, canActivate:[authGuard] },
-    {path: "products/:id" , component:ProductDetails , canActivate:[authGuard]},
+    {path: "products/:id" , component:ProductDetails },
     {path: "cart" , component:Cart},
     {path: "wishlist" , component:Wishlist}, 
     {path: "checkout" , component:Checkout, canActivate:[loggedGuard] },
