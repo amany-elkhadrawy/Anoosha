@@ -1,12 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { AuthService } from '../../../services/auth-service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IUser } from '../../../models/iuser';
-import { toast } from 'ngx-sonner'; 
+import { toast } from 'ngx-sonner';
 import { form, FormField, minLength, required, submit } from '@angular/forms/signals';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, RouterLink],
   selector: 'app-confirm-email',
   styleUrl: './confirm-email.css',
   templateUrl: './confirm-email.html',
@@ -14,11 +14,14 @@ import { form, FormField, minLength, required, submit } from '@angular/forms/sig
 export class ConfirmEmail {
   authService = inject(AuthService);
   router = inject(Router);
-  signupModel = signal<Pick<IUser, 'confirmOTP'>>({ 
+  email = signal(sessionStorage.getItem('email') || '');
+  resending = signal(false);
+
+  signupModel = signal<Pick<IUser, 'confirmOTP'>>({
     confirmOTP: '',
   });
 
-  confirmEmailForm = form(this.signupModel, (schema) => { 
+  confirmEmailForm = form(this.signupModel, (schema) => {
     required(schema.confirmOTP, { message: 'confirmOTP is required' });
     minLength(schema.confirmOTP, 6, { message: 'confirmOTP must be 6 char' });
   });
@@ -29,21 +32,37 @@ export class ConfirmEmail {
 
   onSubmit(event: SubmitEvent) {
     event.preventDefault();
-    submit(this.confirmEmailForm, async (res) => { 
+    if (!this.email()) {
+      toast.error('Your email was not saved, please sign up again');
+      this.router.navigateByUrl('/auth/signup');
+      return;
+    }
+    submit(this.confirmEmailForm, async (res) => {
       try {
-        const email = sessionStorage.getItem('email') || ""
-        const confirmOTP = res().value()
-        const response: any = await this.authService.confirmEmail({
-          email,
-          confirmOTP: confirmOTP.confirmOTP 
+        const confirmOTP = res().value();
+        await this.authService.confirmEmail({
+          email: this.email(),
+          confirmOTP: confirmOTP.confirmOTP,
         });
-        toast.success('Signup successfully,please check your email to confirm');
-        this.router.navigateByUrl('/auth/confirm-email');
-        console.log(response);
-        sessionStorage.setItem('email', response?.data?.email);
+        sessionStorage.removeItem('email');
+        toast.success('Email confirmed. Please sign in.');
+        this.router.navigateByUrl('/auth/login');
       } catch (error: any) {
         toast.error(error.error.message);
       }
-    })
+    });
+  }
+
+  async resend() {
+    if (!this.email() || this.resending()) return;
+    this.resending.set(true);
+    try {
+      await this.authService.resendOTP({ email: this.email() });
+      toast.success('New code sent to ' + this.email());
+    } catch (error: any) {
+      toast.error(error.error.message);
+    } finally {
+      this.resending.set(false);
+    }
   }
 }
