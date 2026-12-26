@@ -21,7 +21,8 @@
   font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--aura-rose);
+  /* rose-ink keeps the small caps readable in both themes */
+  color: var(--aura-rose-ink);
 }
 
 .dash__eyebrow::before {
@@ -111,6 +112,10 @@
   background: var(--aura-rose-soft);
   border-color: transparent;
 }
+
+/* the faint ink is too light on the blush card, so its labels take the soft ink */
+.stat--blush .stat__label,
+.stat--blush .stat__icon { color: var(--aura-ink-soft); }
 
 .stat--plum {
   background: var(--aura-primary);
